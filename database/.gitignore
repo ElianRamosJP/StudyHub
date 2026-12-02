@@ -1,0 +1,28 @@
+# Entorno virtual
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Editores
+.vscode/
+.idea/
+
+# Archivos temporales
+*.log
+Thumbs.db
+.DS_Store
+
+# Pruebas
+.pytest_cache/
+
+# JavaScript
+node_modules/
