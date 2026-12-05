@@ -2,6 +2,10 @@
 # IMPORTACIONES #
 
 from fastapi import FastAPI
+from fastapi import FastAPI, Depends
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+from app.core.database import get_db
 
 # CREACION DE INSTANCIAS #
 
@@ -30,8 +34,16 @@ def inicio():
 
 @app.get("/materias")
 
-def obtener_materias():
+def obtener_materias(db: Session = Depends(get_db)):
 
-    return ("Laboratorio 1", "Redes", "Electiva III")
+    consulta = text("""
+        SELECT id, name, credits, teacher_name, semester
+        FROM subjects
+        ORDER BY id
+    """)
 
-    
+    resultado = db.execute(consulta)
+
+    materias = resultado.mappings().all()
+
+    return [dict(materia) for materia in materias]
