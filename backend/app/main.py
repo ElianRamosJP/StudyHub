@@ -1,49 +1,43 @@
 
 # IMPORTACIONES #
 
-from fastapi import FastAPI
 from fastapi import FastAPI, Depends
-from sqlalchemy import text
+from sqlalchemy import select
 from sqlalchemy.orm import Session
-from app.core.database import get_db
 
-# CREACION DE INSTANCIAS #
+from app.core.database import get_db
+from app.models import Subject
+from app.schemas import SubjectResponse
+
+
+# CONFIGURACION DE LA API #
 
 app = FastAPI(
-
-    title = "StudyHub API",
-    description = "API para la gestion academica de estudiantes",
-    version = "1.0.0"
-
+    title="StudyHub API",
+    description="API para la organización académica",
+    version="1.0.0"
 )
 
-# METODO GET #
+
+# ENDPOINT PRINCIPAL #
 
 @app.get("/")
-
 def inicio():
 
-    return{
-
-        "Mensaje": "Bienvenido a StudyHub",
-        "Mensaje": "Servidor en linea y funcional"
-
+    return {
+        "message": "Bienvenido a StudyHub API"
     }
 
-# METODO GET OBTENER MATERIAS #
 
-@app.get("/materias")
+# ENDPOINT PARA OBTENER MATERIAS #
 
+@app.get("/materias", response_model=list[SubjectResponse])
 def obtener_materias(db: Session = Depends(get_db)):
 
-    consulta = text("""
-        SELECT id, name, credits, teacher_name, semester
-        FROM subjects
-        ORDER BY id
-    """)
+    consulta = select(Subject).order_by(Subject.id)
 
-    resultado = db.execute(consulta)
+    materias = db.scalars(consulta).all()
 
-    materias = resultado.mappings().all()
+    return materias
 
     return [dict(materia) for materia in materias]
