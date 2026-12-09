@@ -12,6 +12,7 @@ from app.core.database import Base
 
 if TYPE_CHECKING:
     from app.models.user import User
+    from app.models.task import Task
 
 
 # CLASS SUBJECT #
@@ -84,4 +85,12 @@ class Subject(Base):
 
     user: Mapped["User"] = relationship(
         back_populates="subjects"
+    )
+
+    # RELACION CON TASK #
+
+    tasks: Mapped[list["Task"]] = relationship(
+        back_populates="subject",
+        cascade="all, delete",
+        passive_deletes=True
     )

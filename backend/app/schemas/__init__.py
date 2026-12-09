@@ -13,3 +13,11 @@ from app.schemas.subject import (
     SubjectResponse,
     SubjectUpdate
 )
+
+from app.schemas.task import (
+    TaskBase,
+    TaskCreate,
+    TaskResponse,
+    TaskUpdate,
+    TaskComplete
+)
