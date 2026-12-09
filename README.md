@@ -22,6 +22,14 @@ materias, tareas, calificaciones y actividades académicas.
 - Python
 - FastAPI
 - Uvicorn
+- SQLAlchemy
+- Pydantic
+- Psycopg
+- Python-dotenv
+- Alembic
+- Email-validator
+- Pwdlib
+- Argon2-cffi
 
 ### Frontend (planificado)
 
@@ -29,10 +37,18 @@ materias, tareas, calificaciones y actividades académicas.
 - CSS3
 - JavaScript
 
-### Base de datos (planificada)
+### Base de datos 
 
 - PostgreSQL
 - SQLAlchemy
+
+### Herramientas de desarrollo
+
+- Visual Studio Code
+- Git
+- GitHub
+- Swagger UI
+- ReDoc
 
 ### Control de versiones
 
@@ -98,6 +114,12 @@ URL base: http://localhost:8000
 |--------|----------|-------------|
 | GET | `/` | Mensaje de bienvenida de la API |
 
+### Usuarios
+
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| POST | `/usuarios/registro` | Registrar un nuevo usuario |
+
 ### Materias
 
 | Método | Endpoint | Descripción |
@@ -158,11 +180,32 @@ de consulta para filtrar los resultados.
 - ReDoc: http://localhost:8000/redoc
 - OpenAPI: http://localhost:8000/openapi.json
 
-### Seguridad
 
-Actualmente, la API se encuentra en desarrollo local.
-La autenticación JWT y la autorización por usuario
-se implementarán en las siguientes etapas.
+## Seguridad
+
+- Hash de contraseñas mediante Argon2id.
+- Generación automática de salt.
+- Validación de datos mediante Pydantic.
+- Validación de correos electrónicos.
+- Prevención de correos duplicados en el registro.
+- Manejo de errores de integridad.
+- Variables de entorno para la conexión a PostgreSQL.
+- Exclusión de archivos sensibles mediante .gitignore.
+- Respuestas de usuarios sin contraseñas ni hashes.
+
+### Seguridad pendiente
+
+- Inicio de sesión.
+- Autenticación mediante JWT.
+- Autorización por usuario.
+- Protección de endpoints.
+- Limitación de intentos de registro e inicio de sesión.
+- Unicidad de correos sin distinguir mayúsculas.
+- Revisión de los hashes ficticios de los usuarios iniciales.
+
+Actualmente, StudyHub se encuentra en desarrollo local
+y no está preparado para un entorno de producción.
+
 
 ## Funcionalidades
 
@@ -174,14 +217,16 @@ se implementarán en las siguientes etapas.
 - [x] Conexión con PostgreSQL
 - [x] CRUD de materias
 - [x] CRUD de tareas
-- [] Registro de usuarios
-- [] Autenticación
+- [x] Registro de usuarios
+- [ ] Autenticación
 - [ ] Gestión de calificaciones
 - [ ] Calendario académico
 - [ ] Dashboard
 - [ ] Integración frontend y backend
 - [ ] Pruebas automatizadas
 - [ ] Despliegue
+
+
 
 ## Estado del proyecto
 

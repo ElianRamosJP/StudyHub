@@ -2,7 +2,7 @@
 # IMPORTACIONES #
 
 from fastapi import FastAPI
-from app.routers import subjects, tasks
+from app.routers import subjects, tasks, users
 
 
 # CONFIGURACION DE LA API #
@@ -16,8 +16,9 @@ app = FastAPI(
 
 # REGISTRO DE ROUTERS #
 
-app.include_router(subjects.router)
-app.include_router(tasks.router)
+app.include_router(subjects.router) # MATERIAS 
+app.include_router(tasks.router) # TAREAS
+app.include_router(users.router) # USUARIOS
 
 
 # ENDPOINT PRINCIPAL #

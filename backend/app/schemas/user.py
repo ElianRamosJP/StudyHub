@@ -4,7 +4,7 @@
 from pydantic import BaseModel, EmailStr, Field, ConfigDict
 
 
-# CLASS USER BASE #
+# CLASS USUARIO #
 
 class UserBase(BaseModel):
 
@@ -23,14 +23,14 @@ class UserBase(BaseModel):
     email: EmailStr = Field(max_length=254)
 
 
-# CLASS USER CREATE #
+# CLASS CREAR USUARIO #
 
 class UserCreate(UserBase):
 
     password: str = Field(min_length=8, max_length=128)
 
 
-# CLASS USER RESPONSE #
+# CLASS DE RESPUESTA #
 
 class UserResponse(UserBase):
 
