@@ -1,9 +1,15 @@
+
 # IMPORTACIONES DE ESQUEMAS #
 
 from app.schemas.user import (
-    UserBase, UserCreate, UserResponse
+    UserBase,
+    UserCreate,
+    UserResponse
 )
 
 from app.schemas.subject import (
-    SubjectBase, SubjectCreate, SubjectResponse
+    SubjectBase,
+    SubjectCreate,
+    SubjectResponse,
+    SubjectUpdate
 )

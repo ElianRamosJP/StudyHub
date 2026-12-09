@@ -104,9 +104,9 @@ http://127.0.0.1:8000/docs
 - [x] Configuración de FastAPI
 - [x] Primeros endpoints
 - [x] Repositorio en GitHub
-- [ ] Diseño de la base de datos
-- [ ] Conexión con PostgreSQL
-- [ ] CRUD de materias
+- [x] Diseño de la base de datos
+- [x] Conexión con PostgreSQL
+- [x] CRUD de materias
 - [ ] CRUD de tareas
 - [ ] Registro de usuarios
 - [ ] Autenticación

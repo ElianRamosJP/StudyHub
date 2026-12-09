@@ -1,13 +1,8 @@
 
 # IMPORTACIONES #
 
-from fastapi import FastAPI, Depends
-from sqlalchemy import select
-from sqlalchemy.orm import Session
-
-from app.core.database import get_db
-from app.models import Subject
-from app.schemas import SubjectResponse
+from fastapi import FastAPI
+from app.routers import subjects
 
 
 # CONFIGURACION DE LA API #
@@ -19,6 +14,11 @@ app = FastAPI(
 )
 
 
+# REGISTRO DE ROUTERS #
+
+app.include_router(subjects.router)
+
+
 # ENDPOINT PRINCIPAL #
 
 @app.get("/")
@@ -28,16 +28,3 @@ def inicio():
         "message": "Bienvenido a StudyHub API"
     }
 
-
-# ENDPOINT PARA OBTENER MATERIAS #
-
-@app.get("/materias", response_model=list[SubjectResponse])
-def obtener_materias(db: Session = Depends(get_db)):
-
-    consulta = select(Subject).order_by(Subject.id)
-
-    materias = db.scalars(consulta).all()
-
-    return materias
-
-    return [dict(materia) for materia in materias]

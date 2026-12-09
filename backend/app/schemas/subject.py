@@ -60,3 +60,9 @@ class SubjectResponse(SubjectBase):
     user_id: int
 
     model_config = ConfigDict(from_attributes=True)
+
+# CLASS SUBJECT UPDATE #
+
+class SubjectUpdate(SubjectBase):
+
+    pass
