@@ -48,7 +48,7 @@ class SubjectBase(BaseModel):
 
 class SubjectCreate(SubjectBase):
 
-    user_id: int = Field(gt=0)
+       pass
 
 
 # CLASS SUBJECT RESPONSE #

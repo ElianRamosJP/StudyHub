@@ -29,7 +29,9 @@ materias, tareas, calificaciones y actividades académicas.
 - Alembic
 - Email-validator
 - Pwdlib
-- Argon2-cffi
+- Argon2id
+- PyJWT
+- Python-multipart
 
 ### Frontend (planificado)
 
@@ -61,11 +63,39 @@ materias, tareas, calificaciones y actividades académicas.
 StudyHub/
 ├── backend/
 │   ├── app/
+│   │   ├── core/
+│   │   │   ├── __init__.py
+│   │   │   ├── config.py
+│   │   │   ├── database.py
+│   │   │   ├── security.py
+│   │   │   └── dependencies.py
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   ├── user.py
+│   │   │   ├── subject.py
+│   │   │   └── task.py
+│   │   ├── schemas/
+│   │   │   ├── __init__.py
+│   │   │   ├── user.py
+│   │   │   ├── subject.py
+│   │   │   ├── task.py
+│   │   │   └── token.py
+│   │   ├── routers/
+│   │   │   ├── __init__.py
+│   │   │   ├── users.py
+│   │   │   ├── subjects.py
+│   │   │   └── tasks.py
 │   │   ├── __init__.py
 │   │   └── main.py
+│   ├── venv/
+│   ├── .env
+│   ├── .env.example
 │   └── requirements.txt
-├── frontend/
 ├── database/
+│   ├── schema.sql
+│   ├── seed.sql
+│   └── queries.sql
+├── frontend/
 ├── .gitignore
 └── README.md
 ```
@@ -181,30 +211,118 @@ de consulta para filtrar los resultados.
 - OpenAPI: http://localhost:8000/openapi.json
 
 
+
+StudyHub utiliza JSON Web Tokens (JWT) para autenticar
+a los usuarios y proteger los recursos de la aplicación.
+
+### Configuración JWT
+
+| Propiedad | Valor |
+|---|---|
+| Algoritmo | HS256 |
+| Duración predeterminada | 30 minutos |
+| Tipo de token | Bearer |
+| Hash de contraseñas | Argon2id |
+
+### Estructura del Payload
+
+- sub: identificador del usuario.
+- iat: fecha de emisión del token.
+- exp: fecha de expiración del token.
+
+### Flujo de autenticación
+
+1. El usuario introduce su correo y contraseña.
+2. La API busca al usuario en PostgreSQL.
+3. Se verifica la contraseña mediante Argon2id.
+4. Se genera un token JWT.
+5. El cliente recibe el token.
+6. El cliente envía el token en las solicitudes protegidas.
+7. La API verifica el token.
+8. Se identifica al usuario autenticado.
+9. Se comprueba la propiedad del recurso solicitado.
+
+### Cabecera de autenticación
+
+```http
+Authorization: Bearer TOKEN_JWT
+```
+
+### Respuesta del inicio de sesión
+
+```json
+{
+    "access_token": "TOKEN_JWT",
+    "token_type": "bearer"
+}
+```
+
+## Autorización por propietario
+
+Cada usuario solamente puede acceder a sus propios recursos.
+
+### Materias
+
+- Consultar materias propias.
+- Crear materias asociadas a su cuenta.
+- Actualizar materias propias.
+- Eliminar materias propias.
+
+### Tareas
+
+- Consultar tareas propias.
+- Crear tareas en materias propias.
+- Actualizar tareas propias.
+- Eliminar tareas propias.
+- Cambiar el estado de tareas propias.
+
+La propiedad de una tarea se verifica mediante la relación
+entre las tablas tasks y subjects.
+
+Las solicitudes sobre recursos pertenecientes a otros
+usuarios reciben una respuesta HTTP 404.
+
 ## Seguridad
 
+### Medidas implementadas
+
 - Hash de contraseñas mediante Argon2id.
-- Generación automática de salt.
-- Validación de datos mediante Pydantic.
-- Validación de correos electrónicos.
-- Prevención de correos duplicados en el registro.
-- Manejo de errores de integridad.
-- Variables de entorno para la conexión a PostgreSQL.
-- Exclusión de archivos sensibles mediante .gitignore.
-- Respuestas de usuarios sin contraseñas ni hashes.
-
-### Seguridad pendiente
-
-- Inicio de sesión.
-- Autenticación mediante JWT.
-- Autorización por usuario.
+- Validación de credenciales.
+- Normalización de correos electrónicos.
+- Control de correos duplicados.
+- Generación de tokens JWT.
+- Validación de firma y expiración.
+- Autenticación mediante Bearer Token.
+- Autorización por propietario.
 - Protección de endpoints.
-- Limitación de intentos de registro e inicio de sesión.
-- Unicidad de correos sin distinguir mayúsculas.
-- Revisión de los hashes ficticios de los usuarios iniciales.
+- Validación de datos mediante Pydantic.
+- Manejo de excepciones.
+- Variables de entorno para información sensible.
+- Exclusión de contraseñas y hashes en respuestas exitosas
+  de usuario.
 
-Actualmente, StudyHub se encuentra en desarrollo local
-y no está preparado para un entorno de producción.
+### Medidas pendientes
+
+- Limitación de intentos de inicio de sesión.
+- Configuración de HTTPS para producción.
+- Revisión del manejo de errores sensibles.
+- Gestión avanzada de sesiones y revocación de tokens.
+- Control de cuentas desactivadas.
+- Pruebas automatizadas de seguridad.
+
+## Códigos de respuesta HTTP
+
+| Código | Estado | Descripción |
+|---|---|---|
+| 200 | OK | Operación exitosa |
+| 201 | Created | Recurso creado correctamente |
+| 204 | No Content | Operación exitosa sin contenido |
+| 401 | Unauthorized | Autenticación inválida o ausente |
+| 404 | Not Found | Recurso inexistente o ajeno |
+| 409 | Conflict | Conflicto de datos |
+| 422 | Unprocessable Entity | Error de validación |
+
+
 
 
 ## Funcionalidades
@@ -218,7 +336,7 @@ y no está preparado para un entorno de producción.
 - [x] CRUD de materias
 - [x] CRUD de tareas
 - [x] Registro de usuarios
-- [ ] Autenticación
+- [x] Autenticación
 - [ ] Gestión de calificaciones
 - [ ] Calendario académico
 - [ ] Dashboard
@@ -236,4 +354,4 @@ Fecha de inicio: 1 de diciembre de 2026.
 
 ## Versión
 
-0.1.0
+0.5.0

@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.core.database import get_db
+from app.core.dependencies import get_current_user
 from app.models import Subject, User
 from app.schemas import SubjectResponse, SubjectCreate, SubjectUpdate
 
@@ -21,27 +22,40 @@ router = APIRouter(
 
 # ENDPOINT PARA LISTAR MATERIAS #
 
+
+# OBTENER TODAS LAS MATERIAS #
+
 @router.get("", response_model=list[SubjectResponse])
+def obtener_materias(
+    db: Session = Depends(get_db),
+    usuario: User = Depends(get_current_user)
+):
 
-def obtener_materias(db: Session = Depends(get_db)):
-
-    consulta = select(Subject).order_by(Subject.id)
+    consulta = select(Subject).where(
+        Subject.user_id == usuario.id
+    ).order_by(Subject.id)
 
     materias = db.scalars(consulta).all()
 
     return materias
 
-
-# ENDPOINT PARA BUSCAR MATERIA POR ID #
+# OBTENER UNA MATERIA #
 
 @router.get("/{id}", response_model=SubjectResponse)
+def obtener_materia(
+    id: int,
+    db: Session = Depends(get_db),
+    usuario: User = Depends(get_current_user)
+):
 
-def obtener_materia(id: int, db: Session = Depends(get_db)):
+    consulta = select(Subject).where(
+        Subject.id == id,
+        Subject.user_id == usuario.id
+    )
 
-    materia = db.get(Subject, id)
+    materia = db.scalars(consulta).first()
 
     if materia is None:
-
         raise HTTPException(
             status_code=404,
             detail="Materia no encontrada"
@@ -49,7 +63,7 @@ def obtener_materia(id: int, db: Session = Depends(get_db)):
 
     return materia
 
-# ENDPOINT PARA CREAR MATERIAS #
+# CREAR MATERIAS #
 
 @router.post(
     "",
@@ -58,8 +72,31 @@ def obtener_materia(id: int, db: Session = Depends(get_db)):
 )
 def crear_materia(
     datos: SubjectCreate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    usuario: User = Depends(get_current_user)
 ):
+
+    nueva_materia = Subject(
+        **datos.model_dump(),
+        user_id=usuario.id
+    )
+
+    try:
+        db.add(nueva_materia)
+        db.commit()
+
+    except IntegrityError:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=409,
+            detail="No se pudo registrar la materia"
+        )
+
+    db.refresh(nueva_materia)
+
+    return nueva_materia
+
 
     # VERIFICAR QUE EXISTA EL USUARIO #
 
@@ -97,15 +134,46 @@ def crear_materia(
 
     return nueva_materia
 
-
-# ENDPOINT PARA ACTUALIZAR MATERIAS #
+# ACTUALIZAR MATERIA #
 
 @router.put("/{id}", response_model=SubjectResponse)
 def actualizar_materia(
     id: int,
     datos: SubjectUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    usuario: User = Depends(get_current_user)
 ):
+
+    consulta = select(Subject).where(
+        Subject.id == id,
+        Subject.user_id == usuario.id
+    )
+
+    materia = db.scalars(consulta).first()
+
+    if materia is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Materia no encontrada"
+        )
+
+    for campo, valor in datos.model_dump().items():
+        setattr(materia, campo, valor)
+
+    try:
+        db.commit()
+
+    except IntegrityError:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=409,
+            detail="No se pudo actualizar la materia"
+        )
+
+    db.refresh(materia)
+
+    return materia
 
     # BUSCAR LA MATERIA #
 
@@ -143,8 +211,7 @@ def actualizar_materia(
 
     return materia
 
-
-# ENDPOINT PARA ELIMINAR MATERIAS #
+# ELIMINAR MATERIA #
 
 @router.delete(
     "/{id}",
@@ -152,8 +219,39 @@ def actualizar_materia(
 )
 def eliminar_materia(
     id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    usuario: User = Depends(get_current_user)
 ):
+
+    consulta = select(Subject).where(
+        Subject.id == id,
+        Subject.user_id == usuario.id
+    )
+
+    materia = db.scalars(consulta).first()
+
+    if materia is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Materia no encontrada"
+        )
+
+    try:
+        db.delete(materia)
+        db.commit()
+
+    except IntegrityError:
+        db.rollback()
+
+        raise HTTPException(
+            status_code=409,
+            detail="No se pudo eliminar la materia"
+        )
+
+    return Response(
+        status_code=status.HTTP_204_NO_CONTENT
+    )
+
 
     # BUSCAR LA MATERIA #
 

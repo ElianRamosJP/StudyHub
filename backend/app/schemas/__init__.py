@@ -21,3 +21,5 @@ from app.schemas.task import (
     TaskUpdate,
     TaskComplete
 )
+
+from app.schemas.token import Token

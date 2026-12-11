@@ -16,7 +16,9 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.core.database import get_db
-from app.models import Task, Subject
+from app.core.dependencies import get_current_user
+from app.models import Task, Subject, User
+
 from app.schemas import (
     TaskResponse,
     TaskCreate,
@@ -38,10 +40,16 @@ def obtener_tareas(
     subject_id: int | None = None,
     priority: Literal["low", "medium", "high"] | None = None,
     is_completed: bool | None = None,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    usuario: User = Depends(get_current_user)
 ):
 
-    consulta = select(Task)
+    consulta = select(Task).join(
+        Subject,
+        Task.subject_id == Subject.id
+    ).where(
+        Subject.user_id == usuario.id
+    )
 
     if subject_id is not None:
         consulta = consulta.where(
@@ -69,10 +77,19 @@ def obtener_tareas(
 @router.get("/{id}", response_model=TaskResponse)
 def obtener_tarea(
     id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    usuario: User = Depends(get_current_user)
 ):
 
-    tarea = db.get(Task, id)
+    consulta = select(Task).join(
+        Subject,
+        Task.subject_id == Subject.id
+    ).where(
+        Task.id == id,
+        Subject.user_id == usuario.id
+    )
+
+    tarea = db.scalars(consulta).first()
 
     if tarea is None:
         raise HTTPException(
@@ -92,10 +109,16 @@ def obtener_tarea(
 )
 def crear_tarea(
     datos: TaskCreate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    usuario: User = Depends(get_current_user)
 ):
 
-    materia = db.get(Subject, datos.subject_id)
+    consulta = select(Subject).where(
+        Subject.id == datos.subject_id,
+        Subject.user_id == usuario.id
+    )
+
+    materia = db.scalars(consulta).first()
 
     if materia is None:
         raise HTTPException(
@@ -124,17 +147,23 @@ def crear_tarea(
 
 # ACTUALIZAR TAREA #
 
-@router.put(
-    "/{id}",
-    response_model=TaskResponse
-)
+@router.put("/{id}", response_model=TaskResponse)
 def actualizar_tarea(
     id: int,
     datos: TaskUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    usuario: User = Depends(get_current_user)
 ):
 
-    tarea = db.get(Task, id)
+    consulta = select(Task).join(
+        Subject,
+        Task.subject_id == Subject.id
+    ).where(
+        Task.id == id,
+        Subject.user_id == usuario.id
+    )
+
+    tarea = db.scalars(consulta).first()
 
     if tarea is None:
         raise HTTPException(
@@ -169,10 +198,19 @@ def actualizar_tarea(
 )
 def eliminar_tarea(
     id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    usuario: User = Depends(get_current_user)
 ):
 
-    tarea = db.get(Task, id)
+    consulta = select(Task).join(
+        Subject,
+        Task.subject_id == Subject.id
+    ).where(
+        Task.id == id,
+        Subject.user_id == usuario.id
+    )
+
+    tarea = db.scalars(consulta).first()
 
     if tarea is None:
         raise HTTPException(
@@ -196,7 +234,6 @@ def eliminar_tarea(
         status_code=status.HTTP_204_NO_CONTENT
     )
 
-
 # COMPLETAR TAREA #
 
 @router.patch(
@@ -206,10 +243,19 @@ def eliminar_tarea(
 def completar_tarea(
     id: int,
     datos: TaskComplete,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    usuario: User = Depends(get_current_user)
 ):
 
-    tarea = db.get(Task, id)
+    consulta = select(Task).join(
+        Subject,
+        Task.subject_id == Subject.id
+    ).where(
+        Task.id == id,
+        Subject.user_id == usuario.id
+    )
+
+    tarea = db.scalars(consulta).first()
 
     if tarea is None:
         raise HTTPException(

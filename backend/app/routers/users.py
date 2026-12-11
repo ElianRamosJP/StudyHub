@@ -8,14 +8,16 @@ from fastapi import (
     status
 )
 
+from fastapi.security import OAuth2PasswordRequestForm
+from app.core.dependencies import get_current_user
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 from app.core.database import get_db
-from app.core.security import hash_password
+from app.core.security import hash_password, verify_password, create_access_token
 from app.models import User
-from app.schemas import UserCreate, UserResponse
+from app.schemas import UserCreate, UserResponse, Token
 
 
 # CONFIGURACION DEL ROUTER #
@@ -76,3 +78,47 @@ def registrar_usuario(
     db.refresh(nuevo_usuario)
 
     return nuevo_usuario
+
+
+# INICIAR SESION #
+
+@router.post("/login", response_model=Token)
+def iniciar_sesion(
+    datos: OAuth2PasswordRequestForm = Depends(),
+    db: Session = Depends(get_db)
+):
+
+    correo = datos.username.strip().lower()
+
+    consulta = select(User).where(
+        User.email == correo
+    )
+
+    usuario = db.scalars(consulta).first()
+
+    if usuario is None or not verify_password(
+        datos.password,
+        usuario.password_hash
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Correo o contraseña incorrectos",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+    token = create_access_token(usuario.id)
+
+    return Token(
+        access_token=token,
+        token_type="bearer"
+    )
+
+
+# OBTENER PERFIL DEL USUARIO #
+
+@router.get("/me", response_model=UserResponse)
+def obtener_perfil(
+    usuario: User = Depends(get_current_user)
+):
+
+    return usuario
