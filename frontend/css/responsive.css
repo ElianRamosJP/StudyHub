@@ -1,0 +1,142 @@
+
+/* DISEÑO DE TABLES */
+
+@media (max-width: 1024px) {
+
+    .auth-page {
+
+        padding: 25px;
+    }
+
+    .auth-presentation {
+
+        padding: 35px;
+    }
+
+    .auth-section {
+
+        padding: 65px 35px;
+    }
+
+    .brand {
+
+        font-size: 34px;
+    }
+
+    .presentation-content h1 {
+
+        font-size: 26px;
+    }
+
+    .auth-header h2 {
+
+        font-size: 27px;
+    }
+}
+
+/* DISEÑO DISPOSITIVOS MOVILES "CELULARES" */
+
+@media (max-width: 768px) {
+
+    .auth-page {
+
+        padding: 20px;
+
+        justify-content: flex-start;
+    }
+
+    .auth-container {
+
+        grid-template-columns: 1fr;
+
+        min-height: auto;
+    }
+
+    .auth-presentation {
+
+        padding: 30px;
+    }
+
+    .presentation-content {
+
+        max-width: 100%;
+    }
+
+    .brand {
+
+        font-size: 30px;
+
+        margin-bottom: 12px;
+    }
+
+    .brand svg {
+
+        width: 36px;
+
+        height: 36px;
+    }
+
+    .presentation-content h1 {
+
+        font-size: 24px;
+    }
+
+    .presentation-content > p {
+
+        font-size: 14px;
+
+        margin-bottom: 0;
+    }
+
+    .feature,
+
+    .presentation-content .presentation-footer {
+
+        display: none;
+    }
+
+    .auth-section {
+
+        padding: 75px 25px 35px;
+    }
+
+    .auth-header h2 {
+
+        font-size: 25px;
+    }
+
+    .auth-card {
+
+        max-width: 100%;
+    }
+}
+
+/* DISEÑO PANTALLAS PEQUEÑAS */
+
+@media (max-width: 400px) {
+
+    .auth-page {
+
+        padding: 12px;
+    }
+
+    .auth-presentation {
+
+        padding: 22px;
+    }
+
+    .auth-section {
+
+        padding: 75px 20px 30px;
+    }
+
+    .auth-header h2 {
+
+        font-size: 22px;
+    }
+
+    .brand {
+
+        font-size: 27px;
+    }
+}

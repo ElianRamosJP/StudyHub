@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Iniciar sesión | StudyHub</title>
+
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/theme.js"></script>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+        defer></script>
+
+    <script src="../js/auth.js" defer></script>
+
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+
+        <!-- PRESENTACION -->
+
+        <section class="auth-presentation">
+
+            <div class="presentation-content">
+
+                <a href="../index.html" class="brand">
+
+                    <i data-lucide="graduation-cap"></i>
+
+                    <span>StudyHub</span>
+
+                </a>
+
+                <h1>Tu espacio académico</h1>
+
+                <p>
+                    Organiza tus materias, tareas,
+                    horarios y calificaciones desde
+                    una sola plataforma.
+                </p>
+
+                <div class="feature">
+                    <i data-lucide="check"></i>
+                    <span>Gestión de materias</span>
+                </div>
+
+                <div class="feature">
+                    <i data-lucide="check"></i>
+                    <span>Organización de tareas</span>
+                </div>
+
+                <div class="feature">
+                    <i data-lucide="check"></i>
+                    <span>Calendario académico</span>
+                </div>
+
+                <div class="feature">
+                    <i data-lucide="check"></i>
+                    <span>Seguimiento de calificaciones</span>
+                </div>
+
+                <p class="presentation-footer">
+                    Organiza, Aprende, Progresa, Menos caos, Mas avance.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- INICIO DE SESION -->
+
+        <section class="auth-section">
+
+            <button type="button"
+                    class="theme-button"
+                    id="theme-toggle"
+                    aria-label="Cambiar tema">
+
+                <i data-lucide="sun"></i>
+
+            </button>
+
+            <div class="auth-card">
+
+                <div class="auth-header">
+
+                    <h2>Bienvenido de nuevo</h2>
+
+                    <p>
+                        Inicia sesión para continuar
+                        a tu dashboard.
+                    </p>
+
+                </div>
+
+                <form id="login-form" method="post">
+
+                    <!-- CORREO ELECTRONICO -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Correo electrónico
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="correo@ejemplo.com"
+                                autocomplete="username"
+                                maxlength="254"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- CONTRASEÑA -->
+
+                    <div class="form-group">
+
+                        <label for="password">
+                            Contraseña
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Introduce tu contraseña"
+                                autocomplete="current-password"
+                                maxlength="128"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="password-toggle"
+                                aria-label="Mostrar contraseña"
+                                aria-pressed="false">
+
+                                <i data-lucide="eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- MENSAJES -->
+
+                    <p id="form-message"
+                       class="form-message"
+                       role="status"></p>
+
+                    <!-- BOTON -->
+
+                    <button type="submit"
+                            class="btn btn-primary btn-block">
+
+                        Iniciar sesión
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+                <!-- REGISTRO -->
+
+                <div class="auth-footer">
+
+                    <p>
+                        ¿No tienes una cuenta?
+
+                        <a href="register.html">
+
+                            Regístrate
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="auth-copyright">
+
+        © 2026 StudyHub. Todos los derechos reservados.
+
+    </footer>
+
+</body>
+
+</html>

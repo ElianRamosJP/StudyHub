@@ -1,0 +1,75 @@
+
+/* VARIABLES GLOBALES */
+
+:root {
+
+    /* MODO OSCURO */
+
+    --bg-primary: #0F172A;
+    --bg-secondary: #1E293B;
+    --bg-sidebar: #020617;
+
+    --color-primary: #8B5CF6;
+    --color-secondary: #3B82F6;
+
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+
+    --border-color: #334155;
+
+    /* COLORES DE ESTADO DE LA TAREA */
+
+    --color-success: #22C55E;
+    --color-warning: #F59E0B;
+    --color-danger: #EF4444;
+    --color-info: #3B82F6;
+
+    /* TIPOGRAFIA */
+
+    --font-title: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    /* DIMENSIONES */
+
+    --sidebar-width: 260px;
+    --sidebar-collapsed-width: 76px;
+    --navbar-height: 70px;
+
+    /* BORDES */
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    /* TRANSICIONES */
+
+    --transition: 250ms ease;
+
+    /* SOMBRAS */
+
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+    color-scheme: dark;
+}
+
+
+/* MODO CLARO */
+
+[data-theme="light"] {
+
+    --bg-primary: #F8FAFC; /* COLOR PRIMARIO TEMA CLARO */
+    --bg-secondary: #FFFFFF; /* COLOR SECUNDARIO TEMA CLARO */
+    --bg-sidebar: #FFFFFF;  /* COLOR SIDBAR TEMA CLARO */
+
+    --color-primary: #7C3AED;
+    --color-secondary: #2563EB;
+
+    --text-primary: #0F172A;  /* COLOR PRIMARIO DEL TEXTO  TEMA CLARO */
+    --text-secondary: #64748B; /* COLOR SECUNDARIO DEL TEXTO TEMA CLARO */
+
+    --border-color: #E2E8F0; /* COLOR DEL BORDE */
+
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+    color-scheme: light;
+}

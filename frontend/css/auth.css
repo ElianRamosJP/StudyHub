@@ -1,0 +1,357 @@
+
+/* COLORES DEL LOGIN */
+
+.auth-page {
+
+    --auth-bg: #0B1020;
+    --auth-panel: #141925;
+    --auth-input: #202836;
+    --auth-border: #303747;
+    --auth-text: #F8FAFC;
+    --auth-muted: #9CA3AF;
+    --auth-accent: #C4B5FD;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px;
+
+    background: linear-gradient(
+        135deg,
+        #080D19,
+        #1E1B3E
+    );
+
+    color: var(--auth-text);
+}
+
+/* MODO CLARO */
+
+[data-theme="light"] .auth-page {
+
+    --auth-bg: #F1F5F9;
+    --auth-panel: #FFFFFF;
+    --auth-input: #F1F5F9;
+    --auth-border: #E2E8F0;
+    --auth-text: #111827;
+    --auth-muted: #64748B;
+    --auth-accent: #7C3AED;
+
+    background: var(--auth-bg);
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.auth-container {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    width: 100%;
+
+    max-width: 1250px;
+
+    min-height: 650px;
+
+    border: 1px solid var(--auth-border);
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    background: var(--auth-panel);
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.20);
+}
+
+/* PRESENTACION */
+
+.auth-presentation {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 60px;
+
+    background: linear-gradient(
+        135deg,
+        #9333EA,
+        #4F46E5
+    );
+
+    color: #FFFFFF;
+}
+
+.presentation-content {
+
+    width: 100%;
+
+    max-width: 480px;
+}
+
+/* MARCA */
+
+.brand {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    font-family: var(--font-title);
+
+    font-size: 42px;
+
+    font-weight: 700;
+
+    margin-bottom: 22px;
+}
+
+.brand svg {
+
+    width: 48px;
+
+    height: 48px;
+}
+
+/* TITULO Y DESCRIPCION */
+
+.presentation-content h1 {
+
+    font-size: 30px;
+
+    line-height: 1.3;
+
+    margin-bottom: 20px;
+}
+
+.presentation-content > p {
+
+    color: #F3E8FF;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+/* CARACTERISTICAS */
+
+.feature {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 12px;
+
+    color: #F3E8FF;
+
+    font-size: 15px;
+}
+
+.feature svg {
+
+    width: 19px;
+
+    height: 19px;
+
+    flex-shrink: 0;
+}
+
+.presentation-content .presentation-footer {
+
+    margin-top: 35px;
+
+    margin-bottom: 0;
+
+    font-size: 13px;
+
+    color: #EDE9FE;
+}
+
+/* SECCION DEL FORMULARIO */
+
+.auth-section {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 65px 55px;
+
+    background: var(--auth-panel);
+}
+
+/* SELECTOR DE TEMA */
+
+.auth-section .theme-button {
+
+    position: absolute;
+
+    top: 22px;
+
+    right: 22px;
+
+    background: var(--auth-input);
+
+    color: var(--auth-text);
+
+    border-color: var(--auth-border);
+}
+
+/* FORMULARIO */
+
+.auth-card {
+
+    width: 100%;
+
+    max-width: 520px;
+}
+
+.auth-header {
+
+    margin-bottom: 30px;
+}
+
+.auth-header h2 {
+
+    font-size: 32px;
+
+    line-height: 1.3;
+
+    margin-bottom: 10px;
+}
+
+.auth-header p {
+
+    font-size: 15px;
+
+    color: var(--auth-muted);
+}
+
+/* CAMPOS DEL FORMULARIO */
+
+.auth-page .input-wrapper {
+
+    background: var(--auth-input);
+
+    border-color: var(--auth-border);
+
+    border-radius: 8px;
+}
+
+.auth-page .input-wrapper:focus-within {
+
+    border-color: #8B5CF6;
+
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.auth-page .input-wrapper input {
+
+    padding: 17px 0;
+
+    font-size: 15px;
+
+    color: var(--auth-text);
+}
+
+.auth-page .input-wrapper input::placeholder {
+
+    color: var(--auth-muted);
+}
+
+.auth-page .password-toggle {
+
+    color: var(--auth-muted);
+}
+
+/* BOTON PRINCIPAL */
+
+.auth-page .btn-primary {
+
+    background: linear-gradient(
+        100deg,
+        #9333EA,
+        #7C3AED
+    );
+
+    border-radius: 8px;
+
+    min-height: 54px;
+
+    font-size: 16px;
+}
+
+.auth-page .btn-primary:hover {
+
+    background: linear-gradient(
+        100deg,
+        #7E22CE,
+        #6D28D9
+    );
+
+    transform: translateY(-2px);
+}
+
+/* MENSAJES */
+
+.auth-page .form-message {
+
+    color: var(--auth-muted);
+}
+
+/* ENLACE DE REGISTRO */
+
+.auth-footer {
+
+    margin-top: 25px;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    color: var(--auth-muted);
+}
+
+.auth-footer a {
+
+    color: var(--auth-accent);
+
+    font-weight: 600;
+}
+
+.auth-footer a:hover {
+
+    text-decoration: underline;
+}
+
+/* PIE DE PAGINA */
+
+.auth-copyright {
+
+    margin-top: 20px;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    color: var(--auth-muted);
+}
