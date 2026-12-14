@@ -140,3 +140,179 @@
         font-size: 27px;
     }
 }
+
+/* RESPONSIVE DEL DASHBOARD */
+
+
+/* COMPUTADORES PEQUEÑOS */
+
+@media (max-width: 1200px) {
+
+    .dashboard-page .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* TABLETS */
+
+@media (max-width: 992px) {
+
+    .dashboard-page .dashboard-content {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .dashboard-page .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-page .topbar {
+        padding: 0 20px;
+    }
+
+    .dashboard-page .welcome-card {
+        padding: 24px;
+    }
+
+    .dashboard-page .welcome-card > svg {
+        width: 80px;
+        height: 80px;
+    }
+
+}
+
+/* CELULARES */
+
+@media (max-width: 768px) {
+
+    .dashboard-page .app-layout,
+    .dashboard-page .app-layout.sidebar-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "main";
+    }
+
+    /* MENU LATERAL */
+
+    .dashboard-page .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 100;
+
+        width: var(--sidebar-width);
+        height: 100dvh;
+
+        box-shadow: var(--shadow);
+
+        transform: translateX(-100%);
+        transition: transform var(--transition);
+    }
+
+    .dashboard-page .app-layout.mobile-sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    /* BARRA SUPERIOR */
+
+    .dashboard-page .topbar {
+        padding: 0 16px;
+    }
+
+    .dashboard-page .topbar-left,
+    .dashboard-page .topbar-right {
+        gap: 10px;
+    }
+
+    .dashboard-page #user-name {
+        display: none;
+    }
+
+    /* CONTENIDO */
+
+    .dashboard-page .dashboard-content {
+        padding: 16px;
+        gap: 18px;
+    }
+
+    .dashboard-page .welcome-card {
+        min-height: 150px;
+        padding: 24px;
+    }
+
+    .dashboard-page .welcome-card > svg {
+        display: none;
+    }
+
+    .dashboard-page .stats-grid {
+        gap: 12px;
+    }
+
+    .dashboard-page .stat-card {
+        padding: 16px;
+    }
+
+    .dashboard-page .dashboard-card {
+        padding: 18px;
+    }
+
+}
+
+/* CELULARES PEQUEÑOS */
+
+@media (max-width: 480px) {
+
+    .dashboard-page .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-page .welcome-card h1 {
+        font-size: 24px;
+    }
+
+    .dashboard-page .welcome-card p {
+        font-size: 13px;
+    }
+
+    .dashboard-page .stat-card h2 {
+        font-size: 28px;
+    }
+
+}
+
+/* FONDO DEL MENU MOVIL */
+
+.sidebar-overlay {
+    display: none;
+}
+
+@media (max-width: 768px) {
+
+    .mobile-sidebar-open .sidebar-overlay {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+
+        background: rgba(0, 0, 0, 0.55);
+    }
+
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dashboard-page .app-layout,
+    .dashboard-page .sidebar {
+        transition: none;
+    }
+
+}
+
+.sidebar-overlay {
+    position: fixed;
+    inset: 0;
+}
+

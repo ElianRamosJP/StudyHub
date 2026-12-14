@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | StudyHub</title>
+
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/theme.js"></script>
+
+    <script
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+        defer>
+    </script>
+
+    <script src="../js/config.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/app.js" defer></script>
+    <script src="../js/sidebar.js" defer></script>
+    <script src="../js/dashboard.js" defer></script>
+
+</head>
+
+<body class="dashboard-page">
+
+    <!-- ESTADO DE LA SESION -->
+
+    <p id="session-message" role="status">
+        Verificando sesión...
+    </p>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+
+    <div class="app-layout" id="app-layout" hidden>
+
+        <!-- FONDO DEL MENU MOVIL -->
+
+        <div class="sidebar-overlay"
+           id="sidebar-overlay"
+           aria-hidden="true">
+        </div>
+
+        <!-- MENU LATERAL -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-header">
+
+                <a href="dashboard.html" class="brand">
+
+                    <i data-lucide="graduation-cap"></i>
+                    <span>StudyHub</span>
+
+                </a>
+
+            </div>
+
+            <!-- NAVEGACION -->
+
+            <nav class="sidebar-nav"
+                 aria-label="Menú principal">
+
+                <span class="nav-label">Principal</span>
+
+                <a href="dashboard.html"
+                   class="nav-link active"
+                   aria-current="page"
+                   title="Dashboard">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="subjects.html"
+                   class="nav-link"
+                   title="Materias">
+
+                    <i data-lucide="book-open"></i>
+                    <span>Materias</span>
+
+                </a>
+
+                <a href="tasks.html"
+                   class="nav-link"
+                   title="Tareas">
+
+                    <i data-lucide="list-todo"></i>
+                    <span>Tareas</span>
+
+                </a>
+
+                <button type="button"
+                        class="nav-link"
+                        title="Horarios"
+                        disabled>
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Horarios</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-link"
+                        title="Calificaciones"
+                        disabled>
+
+                    <i data-lucide="chart-no-axes-column"></i>
+                    <span>Calificaciones</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-link"
+                        title="Calendario"
+                        disabled>
+
+                    <i data-lucide="calendar"></i>
+                    <span>Calendario</span>
+
+                </button>
+
+            </nav>
+
+            <!-- PIE DEL MENU -->
+
+            <div class="sidebar-footer">
+
+                <button type="button"
+                        class="nav-link"
+                        title="Configuración"
+                        disabled>
+
+                    <i data-lucide="settings"></i>
+                    <span>Configuración</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-link logout-button"
+                        id="logout-button"
+                        title="Cerrar sesión">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <div class="main-layout">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="icon-button"
+                            id="sidebar-toggle"
+                            aria-label="Plegar menú"
+                            aria-controls="sidebar"
+                            aria-expanded="true">
+
+                        <i data-lucide="panel-left-close"></i>
+
+                    </button>
+
+                    <span>Dashboard</span>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <button type="button"
+                            class="theme-button"
+                            id="theme-toggle"
+                            aria-label="Cambiar tema">
+
+                        <i data-lucide="sun"></i>
+
+                    </button>
+
+                    <div class="user-profile">
+
+                        <div class="user-avatar"
+                             id="user-avatar">
+                            U
+                        </div>
+
+                        <span id="user-name">Usuario</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- DASHBOARD -->
+
+            <main class="dashboard-content">
+
+                <!-- BIENVENIDA -->
+
+                <section class="welcome-card">
+
+                    <div>
+
+                        <h1 id="welcome-title">
+                            ¡Bienvenido de nuevo!
+                        </h1>
+
+                        <p>
+                            Organiza tu día y alcanza tus
+                            objetivos académicos.
+                        </p>
+
+                    </div>
+
+                    <i data-lucide="graduation-cap"></i>
+
+                </section>
+
+                <!-- ESTADISTICAS -->
+
+                <section class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <i data-lucide="book-open"></i>
+                        <p>Materias</p>
+                        <h2 id="total-subjects">—</h2>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <i data-lucide="list-todo"></i>
+                        <p>Tareas pendientes</p>
+                        <h2 id="pending-tasks">—</h2>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <i data-lucide="circle-check"></i>
+                        <p>Tareas realizadas</p>
+                        <h2 id="completed-tasks">—</h2>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <i data-lucide="calendar-days"></i>
+                        <p>Clases de hoy</p>
+                        <h2 id="today-classes">—</h2>
+
+                    </article>
+
+                </section>
+
+                <!-- INFORMACION ACADEMICA -->
+
+                <section class="dashboard-grid">
+
+                    <article class="dashboard-card">
+
+                        <h2>Próximas tareas</h2>
+
+                        <div id="upcoming-tasks">
+
+                            <p>Pendiente de conexión.</p>
+
+                        </div>
+
+                    </article>
+
+                    <article class="dashboard-card">
+
+                        <h2>Progreso académico</h2>
+
+                        <div id="academic-progress">
+
+                            <p>Pendiente de conexión.</p>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
