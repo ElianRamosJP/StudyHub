@@ -701,18 +701,6 @@ de desarrollo de software.
 
 ---
 
-## Estado del proyecto
-
-En desarrollo.
-
-Fecha de inicio: 1 de diciembre de 2026.
-
-## Versión
-
-0.6.0
-
----
-
 ## 👨‍💻 Autor
 
 <div align="center">
