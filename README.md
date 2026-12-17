@@ -184,7 +184,6 @@ con soporte para modo oscuro y modo claro.
 
 ---
 
-
 ## 🏗️ Arquitectura del sistema
 
 StudyHub utiliza una arquitectura cliente-servidor
