@@ -26,7 +26,6 @@ visualiza tu progreso académico desde un solo lugar.
 
 ---
 
-
 ## 📑 Índice
 
 - [Acerca del proyecto](#-acerca-del-proyecto)
@@ -77,7 +76,6 @@ Full Stack, arquitectura de software, bases de datos,
 seguridad y buenas prácticas de programación.
 
 ---
-
 ---
 
 ## 🖥️ Vista previa
@@ -648,7 +646,6 @@ funcionalidades, mejoras de arquitectura y buenas prácticas
 de desarrollo de software.
 
 ---
-
 
 ## ⚙️ Funcionalidades
 
