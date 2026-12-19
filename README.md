@@ -252,7 +252,6 @@ flowchart TD
 | Aplicación | Lógica de negocio, autenticación, autorización y validación de datos. |
 | Persistencia | Almacenamiento, relaciones e integridad de los datos. |
 
-
 ### Flujo de autenticación
 
 ```mermaid
