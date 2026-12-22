@@ -8,6 +8,7 @@ from app.routers import subjects, tasks, users
 # CONFIGURACION DE LA API #
 
 app = FastAPI(
+
     title="StudyHub API",
     description="API para la organización académica",
     version="1.0.0"
@@ -16,6 +17,7 @@ app = FastAPI(
 # ORIGENES PERMITIDOS #
 
 origins = [
+    
     "http://localhost:5500",
     "http://127.0.0.1:5500"
 ]
