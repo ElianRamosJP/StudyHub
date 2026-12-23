@@ -42,6 +42,7 @@ app.include_router(users.router) # USUARIOS
 # ENDPOINT PRINCIPAL #
 
 @app.get("/")
+
 def inicio():
     return {
         "message": "Bienvenido a StudyHub API"
