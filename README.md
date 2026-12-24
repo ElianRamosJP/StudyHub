@@ -1,5 +1,4 @@
 
-
 <div align="center">
 
 # 🎓 StudyHub
@@ -9,7 +8,7 @@
 Organiza tus materias, administra tus tareas y
 visualiza tu progreso académico desde un solo lugar.
 
-![Version](https://img.shields.io/badge/Versión-0.6.0-8B5CF6?style=for-the-badge)
+![Version](https://img.shields.io/badge/Versión-0.7.0-8B5CF6?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Estado-En_desarrollo-F59E0B?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/Arquitectura-Full_Stack-3B82F6?style=for-the-badge)
 
@@ -46,7 +45,6 @@ visualiza tu progreso académico desde un solo lugar.
 
 ---
 
-
 ## 📖 Acerca del proyecto
 
 **StudyHub** es una aplicación web Full Stack diseñada
@@ -59,7 +57,9 @@ construida mediante HTML5, CSS3 y JavaScript.
 
 ### Características principales
 
-- Gestión personalizada de materias y tareas.
+- Gestión completa de materias desde la interfaz web.
+- Gestión de tareas mediante la API REST y consulta desde el dashboard.
+- Búsqueda de materias por nombre y filtrado por semestre.
 - Registro e inicio de sesión de usuarios.
 - Autenticación mediante JSON Web Tokens (JWT).
 - Dashboard con estadísticas académicas.
@@ -76,6 +76,14 @@ Full Stack, arquitectura de software, bases de datos,
 seguridad y buenas prácticas de programación.
 
 ---
+
+## 🎯 Objetivos
+
+- Fortalecer conocimientos de desarrollo Full Stack mediante un proyecto práctico.
+- Integrar una API REST con PostgreSQL y una interfaz web responsive.
+- Aplicar autenticación, autorización por propietario y validación de datos.
+- Centralizar la organización académica y el seguimiento de tareas.
+
 ---
 
 ## 🖥️ Vista previa
@@ -124,6 +132,73 @@ con soporte para modo oscuro y modo claro.
 </table>
 
 </div>
+
+### 📚 Gestión de materias
+
+El módulo permite consultar, crear, editar y eliminar materias, buscar por nombre,
+filtrar por semestre y visualizar estadísticas de materias, créditos y semestres.
+
+<!-- Agregar las capturas cuando estén disponibles en docs/images/:
+subjects-dark.png, subjects-light.png, subjects-create.png,
+subjects-edit.png y subjects-delete.png.
+-->
+
+---
+
+## ⚙️ Funcionalidades
+
+### Backend
+
+- [x] API REST con FastAPI.
+- [x] Integración con PostgreSQL.
+- [x] Modelos ORM con SQLAlchemy.
+- [x] Validación de datos con Pydantic.
+- [x] Registro de usuarios.
+- [x] Inicio de sesión.
+- [x] Autenticación mediante JWT.
+- [x] Hash de contraseñas con Argon2id.
+- [x] Autorización por propietario.
+- [x] CRUD de materias.
+- [x] CRUD de tareas.
+- [x] Filtrado de tareas.
+- [x] Gestión del estado de las tareas.
+- [x] Consulta del perfil autenticado.
+
+### Frontend
+
+- [x] Interfaz de inicio de sesión.
+- [x] Integración con la API REST.
+- [x] Gestión del token JWT.
+- [x] Dashboard protegido mediante autenticación.
+- [x] Perfil dinámico del usuario.
+- [x] Menú lateral plegable.
+- [x] Modo oscuro y claro.
+- [x] Persistencia de preferencias visuales.
+- [x] Estadísticas de materias y tareas.
+- [x] Visualización de próximas tareas.
+- [x] Gráfico circular de progreso.
+- [x] Diseño responsive.
+- [x] Cierre de sesión.
+- [x] Interfaz protegida de gestión de materias.
+- [x] CRUD completo de materias desde el frontend.
+- [x] Búsqueda dinámica por nombre y filtrado por semestre.
+- [x] Estadísticas de materias, créditos y semestres.
+- [x] Modales de creación, edición y confirmación de eliminación.
+- [x] Validación de formularios y manejo de errores.
+- [x] Prevención de solicitudes duplicadas durante operaciones.
+- [x] Pruebas manuales del dashboard y del módulo de materias.
+
+### En desarrollo
+
+- [ ] Interfaz de registro de usuarios.
+- [ ] Interfaz de gestión de tareas.
+- [ ] Gestión de horarios.
+- [ ] Gestión de calificaciones.
+- [ ] Calendario académico.
+- [ ] Gestión de eventos y recordatorios.
+- [ ] Configuración del perfil.
+- [ ] Pruebas automatizadas.
+- [ ] Despliegue en producción.
 
 ---
 
@@ -286,7 +361,6 @@ sequenceDiagram
 
 ---
 
-
 ## 📂 Estructura del proyecto
 
 ```text
@@ -388,6 +462,59 @@ virtuales se mantienen fuera del control de versiones.
 
 ---
 
+## 🚀 Instalación y ejecución
+
+### Requisitos
+
+- Python 3.11, PostgreSQL y Git.
+- Una terminal PowerShell en Windows.
+
+### 1. Clonar el repositorio
+
+```powershell
+git clone https://github.com/ElianRamosJP/StudyHub.git
+cd StudyHub
+```
+
+### 2. Preparar PostgreSQL
+
+Crea una base de datos local y ejecuta `database/schema.sql` sobre ella.
+El script `database/seed.sql` es opcional; revisa sus datos antes de ejecutarlo.
+
+### 3. Configurar el backend
+
+```powershell
+cd backend
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+```
+
+Edita `.env` con los valores de conexión a PostgreSQL y la configuración JWT
+que solicita `.env.example`. Utiliza una clave secreta propia y no publiques `.env`.
+
+```powershell
+python -m uvicorn app.main:app --reload
+```
+
+### 4. Ejecutar el frontend
+
+Desde la raíz del repositorio, abre otra terminal:
+
+```powershell
+cd frontend
+python -m http.server 5500 --bind 127.0.0.1
+```
+
+- Frontend: http://127.0.0.1:5500/pages/login.html
+- API: http://127.0.0.1:8000
+- Swagger UI: http://127.0.0.1:8000/docs
+
+Si todavía no tienes una cuenta, puedes registrarla mediante `POST /usuarios/registro`
+desde Swagger UI.
+
+---
 
 ## 📡 Documentación de la API
 
@@ -430,6 +557,11 @@ materias y tareas mediante solicitudes HTTP.
 | PUT | `/tareas/{id}` | Actualizar tarea | Protegido |
 | DELETE | `/tareas/{id}` | Eliminar tarea | Protegido |
 | PATCH | `/tareas/{id}/completar` | Cambiar estado de tarea | Protegido |
+
+### Filtros de materias en el frontend
+
+La búsqueda por nombre y el filtro por semestre se aplican en JavaScript
+sobre las materias obtenidas mediante `GET /materias`. No requieren endpoints adicionales.
 
 ### Filtros de tareas
 
@@ -601,15 +733,13 @@ a otros usuarios reciben una respuesta HTTP 404.
 | 01 | Configuración y base de datos | 🟢 Completada |
 | 02 | API REST y operaciones CRUD | 🟢 Completada |
 | 03 | Autenticación y autorización | 🟢 Completada |
-| 04 | Frontend y dashboard | 🟡 En desarrollo |
-| 05 | Interfaces y módulos académicos | ⚪ Pendiente |
+| 04 | Frontend y dashboard | 🟢 Completada |
+| 05 | Interfaces y módulos académicos | 🟡 En desarrollo |
 | 06 | Pruebas y despliegue | ⚪ Pendiente |
 
 ### Próximos objetivos
 
-- Finalizar las pruebas del dashboard.
 - Implementar la interfaz de registro.
-- Desarrollar la interfaz de materias.
 - Desarrollar la interfaz de tareas.
 - Incorporar horarios y calificaciones.
 - Implementar el calendario académico.
@@ -622,9 +752,9 @@ a otros usuarios reciben una respuesta HTTP 404.
 
 <div align="center">
 
-![Progress](https://img.shields.io/badge/Progreso_del_plan_inicial-57.1%25-8B5CF6?style=for-the-badge)
+![Progress](https://img.shields.io/badge/Progreso_del_plan_inicial-71.4%25-8B5CF6?style=for-the-badge)
 
-![Version](https://img.shields.io/badge/Versión-0.6.0-3B82F6?style=flat-square)
+![Version](https://img.shields.io/badge/Versión-0.7.0-3B82F6?style=flat-square)
 ![Status](https://img.shields.io/badge/Estado-En_desarrollo-F59E0B?style=flat-square)
 
 </div>
@@ -632,67 +762,16 @@ a otros usuarios reciben una respuesta HTTP 404.
 | Información | Detalle |
 |---|---|
 | Fecha de inicio | 1 de diciembre de 2026 |
-| Versión actual | 0.6.0 |
+| Versión actual | 0.7.0 |
 | Plan inicial | 14 días de desarrollo |
-| Días completados | 8 de 14 |
-| Fase actual | Integración frontend y backend |
+| Días completados | 10 de 14 |
+| Fase actual | Módulos académicos del frontend |
 | Estado | En desarrollo |
 | Tipo de proyecto | Personal y educativo |
 
 El proyecto evoluciona progresivamente mediante nuevas
 funcionalidades, mejoras de arquitectura y buenas prácticas
 de desarrollo de software.
-
----
-
-## ⚙️ Funcionalidades
-
-### Backend
-
-- [x] API REST con FastAPI.
-- [x] Integración con PostgreSQL.
-- [x] Modelos ORM con SQLAlchemy.
-- [x] Validación de datos con Pydantic.
-- [x] Registro de usuarios.
-- [x] Inicio de sesión.
-- [x] Autenticación mediante JWT.
-- [x] Hash de contraseñas con Argon2id.
-- [x] Autorización por propietario.
-- [x] CRUD de materias.
-- [x] CRUD de tareas.
-- [x] Filtrado de tareas.
-- [x] Gestión del estado de las tareas.
-- [x] Consulta del perfil autenticado.
-
-### Frontend
-
-- [x] Interfaz de inicio de sesión.
-- [x] Integración con la API REST.
-- [x] Gestión del token JWT.
-- [x] Dashboard protegido mediante autenticación.
-- [x] Perfil dinámico del usuario.
-- [x] Menú lateral plegable.
-- [x] Modo oscuro y claro.
-- [x] Persistencia de preferencias visuales.
-- [x] Estadísticas de materias y tareas.
-- [x] Visualización de próximas tareas.
-- [x] Gráfico circular de progreso.
-- [x] Diseño responsive.
-- [x] Cierre de sesión.
-
-### En desarrollo
-
-- [ ] Pruebas finales del dashboard.
-- [ ] Interfaz de registro de usuarios.
-- [ ] Interfaz de gestión de materias.
-- [ ] Interfaz de gestión de tareas.
-- [ ] Gestión de horarios.
-- [ ] Gestión de calificaciones.
-- [ ] Calendario académico.
-- [ ] Gestión de eventos y recordatorios.
-- [ ] Configuración del perfil.
-- [ ] Pruebas automatizadas.
-- [ ] Despliegue en producción.
 
 ---
 
@@ -730,4 +809,3 @@ Desarrollado por Elian Ramos.
 [Volver al inicio](#-studyhub)
 
 </div>
-

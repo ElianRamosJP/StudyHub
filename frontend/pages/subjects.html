@@ -1,0 +1,533 @@
+
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Materias | StudyHub</title>
+
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/subjects.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- SCRIPTS -->
+
+    <script src="../js/theme.js"></script>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+    <script src="../js/config.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/app.js" defer></script>
+    <script src="../js/sidebar.js" defer></script>
+    <script src="../js/subjects.js" defer></script>
+
+</head>
+
+<body class="dashboard-page subjects-page">
+
+    <!-- VALIDACION DE SESION -->
+
+    <p id="session-message" role="status">
+        Verificando sesión...
+    </p>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+
+    <div class="app-layout" id="app-layout" hidden>
+
+        <div class="sidebar-overlay"
+             id="sidebar-overlay"
+             aria-hidden="true">
+        </div>
+
+        <!-- MENU LATERAL -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-header">
+
+                <a href="dashboard.html" class="brand">
+
+                    <i data-lucide="graduation-cap"></i>
+                    <span>StudyHub</span>
+
+                </a>
+
+            </div>
+
+            <!-- NAVEGACION -->
+
+            <nav class="sidebar-nav" aria-label="Menú principal">
+
+                <span class="nav-label">Principal</span>
+
+                <a href="dashboard.html"
+                   class="nav-link"
+                   title="Dashboard">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="subjects.html"
+                   class="nav-link active"
+                   aria-current="page"
+                   title="Materias">
+
+                    <i data-lucide="book-open"></i>
+                    <span>Materias</span>
+
+                </a>
+
+                <a href="tasks.html"
+                   class="nav-link"
+                   title="Tareas">
+
+                    <i data-lucide="list-todo"></i>
+                    <span>Tareas</span>
+
+                </a>
+
+                <button type="button"
+                        class="nav-link"
+                        title="Horarios"
+                        disabled>
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Horarios</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-link"
+                        title="Calificaciones"
+                        disabled>
+
+                    <i data-lucide="chart-no-axes-column"></i>
+                    <span>Calificaciones</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-link"
+                        title="Calendario"
+                        disabled>
+
+                    <i data-lucide="calendar"></i>
+                    <span>Calendario</span>
+
+                </button>
+
+            </nav>
+
+            <!-- PIE DEL MENU -->
+
+            <div class="sidebar-footer">
+
+                <button type="button"
+                        class="nav-link"
+                        title="Configuración"
+                        disabled>
+
+                    <i data-lucide="settings"></i>
+                    <span>Configuración</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-link logout-button"
+                        id="logout-button"
+                        title="Cerrar sesión">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <div class="main-layout">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="icon-button"
+                            id="sidebar-toggle"
+                            aria-label="Plegar menú"
+                            aria-controls="sidebar"
+                            aria-expanded="true">
+
+                        <i data-lucide="panel-left-close"></i>
+
+                    </button>
+
+                    <span>Materias</span>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <button type="button"
+                            class="theme-button"
+                            id="theme-toggle"
+                            aria-label="Cambiar tema">
+
+                        <i data-lucide="sun"></i>
+
+                    </button>
+
+                    <div class="user-profile">
+
+                        <div class="user-avatar" id="user-avatar">
+                            U
+                        </div>
+
+                        <span id="user-name">Usuario</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- SECCION DE MATERIAS -->
+
+            <main class="subjects-content">
+
+                <!-- ENCABEZADO -->
+
+                <section class="subjects-header">
+
+                    <div>
+
+                        <h1>Mis materias</h1>
+
+                        <p>
+                            Organiza y administra tus asignaturas.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="subject-primary-button"
+                            id="new-subject-button">
+
+                        <i data-lucide="plus"></i>
+
+                        Nueva materia
+
+                    </button>
+
+                </section>
+
+                <!-- ESTADISTICAS -->
+
+                <section class="subjects-stats">
+
+                    <article class="subject-stat-card">
+
+                        <i data-lucide="book-open"></i>
+
+                        <div>
+
+                            <p>Total de materias</p>
+
+                            <h2 id="total-subjects">0</h2>
+
+                        </div>
+
+                    </article>
+
+                    <article class="subject-stat-card">
+
+                        <i data-lucide="graduation-cap"></i>
+
+                        <div>
+
+                            <p>Total de créditos</p>
+
+                            <h2 id="total-credits">0</h2>
+
+                        </div>
+
+                    </article>
+
+                    <article class="subject-stat-card">
+
+                        <i data-lucide="layers"></i>
+
+                        <div>
+
+                            <p>Semestres registrados</p>
+
+                            <h2 id="total-semesters">0</h2>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- BUSQUEDA Y FILTROS -->
+
+                <section class="subjects-filters">
+
+                    <div class="subject-search">
+
+                        <i data-lucide="search"></i>
+
+                        <input type="search"
+                               id="search-subject"
+                               placeholder="Buscar materia..."
+                               aria-label="Buscar materia">
+
+                    </div>
+
+                    <select id="semester-filter"
+                            aria-label="Filtrar por semestre">
+
+                        <option value="all">
+                            Todos los semestres
+                        </option>
+
+                    </select>
+
+                </section>
+
+                <!-- MENSAJES -->
+
+                <p id="subjects-message"
+                   class="subjects-message"
+                   role="status">
+                </p>
+
+                <!-- LISTADO DE MATERIAS -->
+
+                <section class="subjects-grid"
+                         id="subjects-grid"
+                         aria-label="Listado de materias">
+
+                    <!-- MATERIAS GENERADAS CON JAVASCRIPT -->
+
+                </section>
+
+                <!-- ESTADO VACIO -->
+
+                <section class="subjects-empty"
+                         id="subjects-empty"
+                         hidden>
+
+                    <i data-lucide="book-open"></i>
+
+                    <h2>No se encontraron materias</h2>
+
+                    <p>
+                        Registra una materia o modifica los filtros.
+                    </p>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL DE CREACION Y EDICION -->
+
+    <dialog class="subject-modal" id="subject-modal">
+
+        <div class="subject-modal-header">
+
+            <h2 id="modal-title">Nueva materia</h2>
+
+            <button type="button"
+                    class="icon-button"
+                    id="close-modal-button"
+                    aria-label="Cerrar formulario">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <!-- FORMULARIO -->
+
+        <form id="subject-form">
+
+            <input type="hidden" id="subject-id">
+
+            <div class="subject-form-group">
+
+                <label for="subject-name">
+                    Nombre de la materia
+                </label>
+
+                <input type="text"
+                       id="subject-name"
+                       name="name"
+                       placeholder="Ej. Programación"
+                       maxlength="100"
+                       required>
+
+            </div>
+
+            <div class="subject-form-row">
+
+                <div class="subject-form-group">
+
+                    <label for="subject-credits">
+                        Créditos
+                    </label>
+
+                    <input type="number"
+                           id="subject-credits"
+                           name="credits"
+                           min="1"
+                           max="32767"
+                           required>
+
+                </div>
+
+                <div class="subject-form-group">
+
+                    <label for="subject-semester">
+                        Semestre
+                    </label>
+
+                    <input type="number"
+                           id="subject-semester"
+                           name="semester"
+                           min="1"
+                           max="32767"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="subject-form-group">
+
+                <label for="subject-teacher">
+                    Docente
+                </label>
+
+                <input type="text"
+                       id="subject-teacher"
+                       name="teacher"
+                       placeholder="Nombre del docente"
+                       maxlength="100">
+
+            </div>
+
+            <div class="subject-form-group">
+
+                <label for="subject-description">
+                    Descripción
+                </label>
+
+                <textarea id="subject-description"
+                          name="description"
+                          rows="4"
+                          placeholder="Descripción de la materia"></textarea>
+
+            </div>
+
+            <p id="subject-form-message"
+               class="subjects-message"
+               role="status">
+            </p>
+
+            <!-- ACCIONES DEL FORMULARIO -->
+
+            <div class="subject-modal-actions">
+
+                <button type="button"
+                        class="subject-secondary-button"
+                        id="cancel-modal-button">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit"
+                        class="subject-primary-button"
+                        id="save-subject-button">
+
+                    <i data-lucide="save"></i>
+
+                    Guardar materia
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- MODAL DE ELIMINACION -->
+
+    <dialog class="subject-modal delete-modal" id="delete-modal">
+
+        <div class="delete-modal-icon">
+
+            <i data-lucide="triangle-alert"></i>
+
+        </div>
+
+        <h2>Eliminar materia</h2>
+
+        <p id="delete-subject-message"></p>
+
+        <p>
+            Esta acción no se puede deshacer y también
+            eliminará los registros asociados a la materia.
+        </p>
+
+        <div class="subject-modal-actions">
+
+            <button type="button"
+                    class="subject-secondary-button"
+                    id="cancel-delete-button">
+
+                Cancelar
+
+            </button>
+
+            <button type="button"
+                    class="subject-danger-button"
+                    id="confirm-delete-button">
+
+                <i data-lucide="trash-2"></i>
+
+                Eliminar
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>
