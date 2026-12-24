@@ -97,16 +97,15 @@ async function cargarEstadisticas() {
         ]);
 
 
-        // CLASIFICAR TAREAS //
+      // CLASIFICAR TAREAS //
 
-        const pendientes = tareas.filter(
-            tarea => tarea.status === false
-        );
+      const pendientes = tareas.filter(
+       tarea => tarea.is_completed === false
+       );
 
-        const realizadas = tareas.filter(
-            tarea => tarea.status === true
-        );
-
+      const realizadas = tareas.filter(
+        tarea => tarea.is_completed === true
+       );
 
         // ACTUALIZAR INDICADORES //
 
