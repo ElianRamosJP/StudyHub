@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tareas | StudyHub</title>
+
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/tasks.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- JAVASCRIPT -->
+
+    <script src="../js/theme.js"></script>
+
+    <script
+        src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+        defer>
+    </script>
+
+    <script src="../js/config.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/app.js" defer></script>
+    <script src="../js/sidebar.js" defer></script>
+    <script src="../js/tasks.js" defer></script>
+
+</head>
+
+<body class="dashboard-page tasks-page">
+
+    <!-- ESTADO DE LA SESION -->
+
+    <p id="session-message" role="status">
+        Verificando sesión...
+    </p>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+
+    <div class="app-layout" id="app-layout" hidden>
+
+        <!-- FONDO DEL MENU MOVIL -->
+
+        <div class="sidebar-overlay"
+             id="sidebar-overlay"
+             aria-hidden="true">
+        </div>
+
+        <!-- MENU LATERAL -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-header">
+
+                <a href="dashboard.html" class="brand">
+
+                    <i data-lucide="graduation-cap"></i>
+                    <span>StudyHub</span>
+
+                </a>
+
+            </div>
+
+            <!-- NAVEGACION -->
+
+            <nav class="sidebar-nav"
+                 aria-label="Menú principal">
+
+                <span class="nav-label">Principal</span>
+
+                <a href="dashboard.html"
+                   class="nav-link"
+                   title="Dashboard">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="subjects.html"
+                   class="nav-link"
+                   title="Materias">
+
+                    <i data-lucide="book-open"></i>
+                    <span>Materias</span>
+
+                </a>
+
+                <a href="tasks.html"
+                   class="nav-link active"
+                   aria-current="page"
+                   title="Tareas">
+
+                    <i data-lucide="list-todo"></i>
+                    <span>Tareas</span>
+
+                </a>
+
+                <button type="button"
+                        class="nav-link"
+                        title="Horarios"
+                        disabled>
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Horarios</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-link"
+                        title="Calificaciones"
+                        disabled>
+
+                    <i data-lucide="chart-no-axes-column"></i>
+                    <span>Calificaciones</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-link"
+                        title="Calendario"
+                        disabled>
+
+                    <i data-lucide="calendar"></i>
+                    <span>Calendario</span>
+
+                </button>
+
+            </nav>
+
+            <!-- PIE DEL MENU -->
+
+            <div class="sidebar-footer">
+
+                <button type="button"
+                        class="nav-link"
+                        title="Configuración"
+                        disabled>
+
+                    <i data-lucide="settings"></i>
+                    <span>Configuración</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-link logout-button"
+                        id="logout-button"
+                        title="Cerrar sesión">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <div class="main-layout">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="icon-button"
+                            id="sidebar-toggle"
+                            aria-label="Plegar menú"
+                            aria-controls="sidebar"
+                            aria-expanded="true">
+
+                        <i data-lucide="panel-left-close"></i>
+
+                    </button>
+
+                    <span>Tareas</span>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <button type="button"
+                            class="theme-button"
+                            id="theme-toggle"
+                            aria-label="Cambiar tema">
+
+                        <i data-lucide="sun"></i>
+
+                    </button>
+
+                    <div class="user-profile">
+
+                        <div class="user-avatar"
+                             id="user-avatar">
+                            U
+                        </div>
+
+                        <span id="user-name">Usuario</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- MODULO DE TAREAS -->
+
+            <main class="tasks-content">
+
+                <!-- ENCABEZADO -->
+
+                <section class="tasks-header">
+
+                    <div>
+
+                        <h1>Mis tareas</h1>
+
+                        <p>
+                            Organiza tus actividades y cumple
+                            tus objetivos académicos.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="task-primary-button"
+                            id="new-task-button">
+
+                        <i data-lucide="plus"></i>
+
+                        Nueva tarea
+
+                    </button>
+
+                </section>
+
+                <!-- ESTADISTICAS -->
+
+                <section class="tasks-stats"
+                         aria-label="Estadísticas de tareas">
+
+                    <article class="task-stat-card stat-total">
+
+                        <div class="task-stat-icon">
+
+                            <i data-lucide="list-todo"></i>
+
+                        </div>
+
+                        <div>
+
+                            <p>Total de tareas</p>
+
+                            <h2 id="total-tasks">0</h2>
+
+                        </div>
+
+                    </article>
+
+                    <article class="task-stat-card stat-pending">
+
+                        <div class="task-stat-icon">
+
+                            <i data-lucide="hourglass"></i>
+
+                        </div>
+
+                        <div>
+
+                            <p>Pendientes</p>
+
+                            <h2 id="pending-tasks">0</h2>
+
+                        </div>
+
+                    </article>
+
+                    <article class="task-stat-card stat-completed">
+
+                        <div class="task-stat-icon">
+
+                            <i data-lucide="circle-check"></i>
+
+                        </div>
+
+                        <div>
+
+                            <p>Completadas</p>
+
+                            <h2 id="completed-tasks">0</h2>
+
+                        </div>
+
+                    </article>
+
+                    <article class="task-stat-card stat-progress">
+
+                        <div class="task-stat-icon">
+
+                            <i data-lucide="chart-no-axes-column"></i>
+
+                        </div>
+
+                        <div>
+
+                            <p>Progreso</p>
+
+                            <h2 id="task-progress">0%</h2>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- PROGRESO GENERAL -->
+
+                <section class="task-progress-card">
+
+                    <div class="task-progress-header">
+
+                        <div>
+
+                            <h3>Progreso de actividades</h3>
+
+                            <p id="progress-description">
+                                0 de 0 tareas completadas
+                            </p>
+
+                        </div>
+
+                        <span id="progress-percentage">0%</span>
+
+                    </div>
+
+                    <progress class="task-progress-bar"
+                              id="progress-bar"
+                              max="100"
+                              value="0"
+                              aria-label="Progreso de actividades">
+
+                    </progress>
+
+                </section>
+
+                <!-- BUSQUEDA Y FILTROS -->
+
+                <section class="tasks-filters">
+
+                    <div class="task-search">
+
+                        <i data-lucide="search"></i>
+
+                        <input type="search"
+                               id="search-task"
+                               placeholder="Buscar tarea..."
+                               aria-label="Buscar tarea">
+
+                    </div>
+
+                    <select id="subject-filter"
+                            aria-label="Filtrar por materia">
+
+                        <option value="all">
+                            Todas las materias
+                        </option>
+
+                    </select>
+
+                    <select id="priority-filter"
+                            aria-label="Filtrar por prioridad">
+
+                        <option value="all">
+                            Todas las prioridades
+                        </option>
+
+                        <option value="low">Baja</option>
+
+                        <option value="medium">Media</option>
+
+                        <option value="high">Alta</option>
+
+                    </select>
+
+                    <select id="status-filter"
+                            aria-label="Filtrar por estado">
+
+                        <option value="all">
+                            Todos los estados
+                        </option>
+
+                        <option value="pending">
+                            Pendientes
+                        </option>
+
+                        <option value="completed">
+                            Completadas
+                        </option>
+
+                        <option value="overdue">
+                            Vencidas
+                        </option>
+
+                    </select>
+
+                    <button type="button"
+                            class="task-secondary-button"
+                            id="clear-filters-button"
+                            title="Limpiar filtros">
+
+                        <i data-lucide="filter-x"></i>
+
+                        Limpiar
+
+                    </button>
+
+                </section>
+
+                <!-- MENSAJES -->
+
+                <p class="tasks-message"
+                   id="tasks-message"
+                   role="status">
+
+                </p>
+
+                <!-- LISTADO DE TAREAS -->
+
+                <section class="tasks-list"
+                         id="tasks-list"
+                         aria-label="Listado de tareas">
+
+                </section>
+
+                <!-- ESTADO VACIO -->
+
+                <section class="tasks-empty"
+                         id="tasks-empty"
+                         hidden>
+
+                    <i data-lucide="clipboard-list"></i>
+
+                    <h2>No se encontraron tareas</h2>
+
+                    <p>
+                        Registra una tarea o modifica los filtros.
+                    </p>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL DE CREACION Y EDICION -->
+
+    <dialog class="task-modal" id="task-modal">
+
+        <div class="task-modal-header">
+
+            <h2 id="modal-title">Nueva tarea</h2>
+
+            <button type="button"
+                    class="icon-button"
+                    id="close-modal-button"
+                    aria-label="Cerrar formulario">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="task-form">
+
+            <input type="hidden" id="task-id">
+
+            <!-- TITULO -->
+
+            <div class="task-form-group">
+
+                <label for="task-title">
+                    Título de la tarea
+                </label>
+
+                <input type="text"
+                       id="task-title"
+                       name="title"
+                       maxlength="150"
+                       placeholder="Ej. Taller de programación"
+                       required>
+
+            </div>
+
+            <!-- MATERIA -->
+
+            <div class="task-form-group">
+
+                <label for="task-subject">
+                    Materia
+                </label>
+
+                <select id="task-subject"
+                        name="subject_id"
+                        required>
+
+                    <option value="">
+                        Selecciona una materia
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="task-form-row">
+
+                <!-- PRIORIDAD -->
+
+                <div class="task-form-group">
+
+                    <label for="task-priority">
+                        Prioridad
+                    </label>
+
+                    <select id="task-priority"
+                            name="priority"
+                            required>
+
+                        <option value="low">Baja</option>
+
+                        <option value="medium" selected>
+                            Media
+                        </option>
+
+                        <option value="high">Alta</option>
+
+                    </select>
+
+                </div>
+
+                <!-- FECHA DE ENTREGA -->
+
+                <div class="task-form-group">
+
+                    <label for="task-due-date">
+                        Fecha de entrega
+                    </label>
+
+                    <input type="datetime-local"
+                           id="task-due-date"
+                           name="due_date">
+
+                </div>
+
+            </div>
+
+            <!-- DESCRIPCION -->
+
+            <div class="task-form-group">
+
+                <label for="task-description">
+                    Descripción
+                </label>
+
+                <textarea id="task-description"
+                          name="description"
+                          rows="4"
+                          placeholder="Describe la actividad...">
+                </textarea>
+
+            </div>
+
+            <!-- MENSAJE DEL FORMULARIO -->
+
+            <p id="task-form-message"
+               class="tasks-message"
+               role="status">
+
+            </p>
+
+            <!-- ACCIONES -->
+
+            <div class="task-modal-actions">
+
+                <button type="button"
+                        class="task-secondary-button"
+                        id="cancel-modal-button">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit"
+                        class="task-primary-button"
+                        id="save-task-button">
+
+                    <i data-lucide="save"></i>
+
+                    Guardar tarea
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- MODAL DE ELIMINACION -->
+
+    <dialog class="task-modal task-delete-modal"
+            id="delete-modal">
+
+        <div class="task-delete-icon">
+
+            <i data-lucide="triangle-alert"></i>
+
+        </div>
+
+        <h2>Eliminar tarea</h2>
+
+        <p id="delete-task-message"></p>
+
+        <p>Esta acción no se puede deshacer.</p>
+
+        <div class="task-modal-actions">
+
+            <button type="button"
+                    class="task-secondary-button"
+                    id="cancel-delete-button">
+
+                Cancelar
+
+            </button>
+
+            <button type="button"
+                    class="task-danger-button"
+                    id="confirm-delete-button">
+
+                <i data-lucide="trash-2"></i>
+
+                Eliminar
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>

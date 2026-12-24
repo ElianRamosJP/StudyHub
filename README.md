@@ -8,7 +8,7 @@
 Organiza tus materias, administra tus tareas y
 visualiza tu progreso académico desde un solo lugar.
 
-![Version](https://img.shields.io/badge/Versión-0.7.0-8B5CF6?style=for-the-badge)
+![Version](https://img.shields.io/badge/Versión-0.8.0-8B5CF6?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Estado-En_desarrollo-F59E0B?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/Arquitectura-Full_Stack-3B82F6?style=for-the-badge)
 
@@ -58,8 +58,11 @@ construida mediante HTML5, CSS3 y JavaScript.
 ### Características principales
 
 - Gestión completa de materias desde la interfaz web.
-- Gestión de tareas mediante la API REST y consulta desde el dashboard.
+- Gestión completa de tareas desde la interfaz web.
 - Búsqueda de materias por nombre y filtrado por semestre.
+- Búsqueda de tareas y filtros combinados por materia, prioridad y estado.
+- Gestión de prioridades y fechas de entrega.
+- Detección de tareas vencidas.
 - Registro e inicio de sesión de usuarios.
 - Autenticación mediante JSON Web Tokens (JWT).
 - Dashboard con estadísticas académicas.
@@ -138,10 +141,16 @@ con soporte para modo oscuro y modo claro.
 El módulo permite consultar, crear, editar y eliminar materias, buscar por nombre,
 filtrar por semestre y visualizar estadísticas de materias, créditos y semestres.
 
-<!-- Agregar las capturas cuando estén disponibles en docs/images/:
-subjects-dark.png, subjects-light.png, subjects-create.png,
-subjects-edit.png y subjects-delete.png.
--->
+
+### 📋 Gestión de tareas
+
+El módulo permite consultar, crear, editar y eliminar tareas,
+asociarlas con materias, establecer prioridades y fechas de entrega,
+y gestionar su estado de cumplimiento.
+
+También incorpora búsqueda dinámica, filtros combinados,
+detección de tareas vencidas, estadísticas y una barra
+de progreso de actividades.
 
 ---
 
@@ -187,11 +196,24 @@ subjects-edit.png y subjects-delete.png.
 - [x] Validación de formularios y manejo de errores.
 - [x] Prevención de solicitudes duplicadas durante operaciones.
 - [x] Pruebas manuales del dashboard y del módulo de materias.
+- [x] Interfaz protegida de gestión de tareas.
+- [x] CRUD completo de tareas desde el frontend.
+- [x] Asociación de tareas con materias.
+- [x] Gestión de prioridades y fechas de entrega.
+- [x] Cambio de estado de tareas.
+- [x] Detección de tareas vencidas.
+- [x] Búsqueda dinámica de tareas.
+- [x] Filtros combinados por materia, prioridad y estado.
+- [x] Limpieza de filtros.
+- [x] Estadísticas dinámicas de tareas.
+- [x] Barra de progreso de actividades.
+- [x] Modales de creación, edición y eliminación de tareas.
+- [x] Consistencia visual entre módulos.
+- [x] Pruebas manuales del módulo de tareas.
 
 ### En desarrollo
 
 - [ ] Interfaz de registro de usuarios.
-- [ ] Interfaz de gestión de tareas.
 - [ ] Gestión de horarios.
 - [ ] Gestión de calificaciones.
 - [ ] Calendario académico.
@@ -199,7 +221,6 @@ subjects-edit.png y subjects-delete.png.
 - [ ] Configuración del perfil.
 - [ ] Pruebas automatizadas.
 - [ ] Despliegue en producción.
-
 ---
 
 ## 🛠️ Stack tecnológico
@@ -580,6 +601,25 @@ GET /tareas?subject_id=5
 GET /tareas?subject_id=5&priority=high&is_completed=false
 ```
 
+### Filtros de tareas en el frontend
+
+El módulo de tareas permite aplicar filtros dinámicos
+mediante JavaScript sobre los registros obtenidos desde
+la API REST.
+
+| Filtro | Descripción |
+|---|---|
+| Búsqueda | Buscar tareas por título. |
+| Materia | Mostrar tareas asociadas a una materia. |
+| Prioridad | Filtrar por prioridad baja, media o alta. |
+| Estado | Mostrar tareas pendientes, completadas o vencidas. |
+
+Los filtros pueden combinarse entre sí sin requerir
+endpoints adicionales.
+
+El módulo también permite restablecer todos los filtros
+para visualizar nuevamente el listado completo de tareas.
+
 ### Códigos de respuesta HTTP
 
 | Código | Estado | Descripción |
@@ -740,8 +780,8 @@ a otros usuarios reciben una respuesta HTTP 404.
 ### Próximos objetivos
 
 - Implementar la interfaz de registro.
-- Desarrollar la interfaz de tareas.
-- Incorporar horarios y calificaciones.
+- Desarrollar el módulo de gestión de horarios.
+- Incorporar la gestión de calificaciones.
 - Implementar el calendario académico.
 - Mejorar la seguridad y las pruebas.
 - Preparar el despliegue.
@@ -752,9 +792,9 @@ a otros usuarios reciben una respuesta HTTP 404.
 
 <div align="center">
 
-![Progress](https://img.shields.io/badge/Progreso_del_plan_inicial-71.4%25-8B5CF6?style=for-the-badge)
+![Progress](https://img.shields.io/badge/Progreso_del_plan_inicial-78.6%25-8B5CF6?style=for-the-badge)
 
-![Version](https://img.shields.io/badge/Versión-0.7.0-3B82F6?style=flat-square)
+![Version](https://img.shields.io/badge/Versión-0.8.0-3B82F6?style=flat-square)
 ![Status](https://img.shields.io/badge/Estado-En_desarrollo-F59E0B?style=flat-square)
 
 </div>
@@ -762,9 +802,9 @@ a otros usuarios reciben una respuesta HTTP 404.
 | Información | Detalle |
 |---|---|
 | Fecha de inicio | 1 de diciembre de 2026 |
-| Versión actual | 0.7.0 |
+| Versión actual | 0.8.0 |
 | Plan inicial | 14 días de desarrollo |
-| Días completados | 10 de 14 |
+| Días completados | 11 de 14 |
 | Fase actual | Módulos académicos del frontend |
 | Estado | En desarrollo |
 | Tipo de proyecto | Personal y educativo |
