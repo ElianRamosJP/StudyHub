@@ -3,7 +3,7 @@
 
 # 🎓 StudyHub
 
-### Plataforma Full Stack de gestión académica
+### Plataforma Full Stack de gestión académica.
 
 Organiza tus materias, administra tus tareas y
 visualiza tu progreso académico desde un solo lugar.
