@@ -59,11 +59,11 @@ construida mediante HTML5, CSS3 y JavaScript.
 ### Características principales
 
 - Gestión completa de materias desde la interfaz web.
-- Gestión completa de tareas desde la interfaz web.
+- Gestión completa de tareas desde la interfaz web y la API REST.
+- Gestión de horarios con calendario semanal dinámico y detección de conflictos.
+- Portal de documentación Swagger personalizado con recursos locales.
+- Búsqueda y filtros combinados de tareas por materia, prioridad y estado.
 - Búsqueda de materias por nombre y filtrado por semestre.
-- Búsqueda de tareas y filtros combinados por materia, prioridad y estado.
-- Gestión de prioridades y fechas de entrega.
-- Detección de tareas vencidas.
 - Registro e inicio de sesión de usuarios.
 - Autenticación mediante JSON Web Tokens (JWT).
 - Dashboard con estadísticas académicas.
@@ -153,6 +153,13 @@ También incorpora búsqueda dinámica, filtros combinados,
 detección de tareas vencidas, estadísticas y una barra
 de progreso de actividades.
 
+### 📅 Gestión de horarios
+
+El módulo permite crear, consultar, editar y eliminar horarios
+asociados a materias, visualizar clases en un calendario semanal,
+filtrar por materia y día, detectar conflictos y consultar
+estadísticas de horas semanales y clases de hoy.
+
 ---
 
 ## ⚙️ Funcionalidades
@@ -173,6 +180,9 @@ de progreso de actividades.
 - [x] Filtrado de tareas.
 - [x] Gestión del estado de las tareas.
 - [x] Consulta del perfil autenticado.
+- [x] CRUD de horarios y filtros por materia y día.
+- [x] Validación de intervalos y detección de superposiciones.
+- [x] Swagger personalizado con recursos locales.
 
 ### Frontend
 
@@ -196,32 +206,35 @@ de progreso de actividades.
 - [x] Modales de creación, edición y confirmación de eliminación.
 - [x] Validación de formularios y manejo de errores.
 - [x] Prevención de solicitudes duplicadas durante operaciones.
-- [x] Pruebas manuales del dashboard y del módulo de materias.
 - [x] Interfaz protegida de gestión de tareas.
 - [x] CRUD completo de tareas desde el frontend.
 - [x] Asociación de tareas con materias.
 - [x] Gestión de prioridades y fechas de entrega.
-- [x] Cambio de estado de tareas.
+- [x] Cambio de estado entre pendiente y completada.
 - [x] Detección de tareas vencidas.
-- [x] Búsqueda dinámica de tareas.
-- [x] Filtros combinados por materia, prioridad y estado.
+- [x] Búsqueda por título y filtros combinados.
 - [x] Limpieza de filtros.
-- [x] Estadísticas dinámicas de tareas.
-- [x] Barra de progreso de actividades.
+- [x] Estadísticas dinámicas y barra de progreso de actividades.
 - [x] Modales de creación, edición y eliminación de tareas.
-- [x] Consistencia visual entre módulos.
-- [x] Pruebas manuales del módulo de tareas.
+- [x] Consistencia visual del menú lateral y la barra superior.
+- [x] CRUD de horarios desde el frontend.
+- [x] Calendario semanal dinámico con colores por materia.
+- [x] Filtros combinados y estadísticas de horarios.
+- [x] Validación de conflictos y modales centrados.
+- [x] Integración de clases de hoy con el dashboard.
+- [x] Correcciones visuales de selectores y autocompletado.
+- [x] Pruebas manuales del dashboard y módulos académicos.
 
 ### En desarrollo
 
 - [ ] Interfaz de registro de usuarios.
-- [ ] Gestión de horarios.
 - [ ] Gestión de calificaciones.
 - [ ] Calendario académico.
 - [ ] Gestión de eventos y recordatorios.
 - [ ] Configuración del perfil.
 - [ ] Pruebas automatizadas.
 - [ ] Despliegue en producción.
+
 ---
 
 ## 🛠️ Stack tecnológico
@@ -633,15 +646,40 @@ para visualizar nuevamente el listado completo de tareas.
 | 409 | Conflict | Conflicto de datos |
 | 422 | Unprocessable Entity | Error de validación |
 
+
+### Horarios
+
+| Método | Endpoint | Descripción | Acceso |
+|---|---|---|---|
+| GET | `/horarios` | Listar horarios propios | Protegido |
+| GET | `/horarios/{id}` | Consultar horario | Protegido |
+| POST | `/horarios` | Crear horario | Protegido |
+| PUT | `/horarios/{id}` | Actualizar horario | Protegido |
+| DELETE | `/horarios/{id}` | Eliminar horario | Protegido |
+
+### Filtros de horarios
+
+| Parámetro | Tipo | Descripción |
+|---|---|---|
+| `subject_id` | integer | Filtrar por materia |
+| `day_of_week` | integer | Día de la semana (1 = lunes, 7 = domingo) |
+
 ### Documentación interactiva
 
 <div align="center">
 
 [![Swagger](https://img.shields.io/badge/Swagger_UI-85EA2D?style=for-the-badge&logo=swagger&logoColor=black)](http://127.0.0.1:8000/docs)
-[![ReDoc](https://img.shields.io/badge/ReDoc-8B5CF6?style=for-the-badge)](http://127.0.0.1:8000/redoc)
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-6BA539?style=for-the-badge&logo=openapiinitiative&logoColor=white)](http://127.0.0.1:8000/openapi.json)
 
 </div>
+
+**StudyHub API — Developer Portal** ofrece documentación
+interactiva personalizada, con navegación por módulos,
+temas claro y oscuro, autorización JWT y ejecución de
+solicitudes desde Swagger UI.
+
+Los recursos principales de Swagger se sirven localmente,
+sin depender de un CDN.
 
 La documentación interactiva está disponible mientras
 el servidor local se encuentra en ejecución.
@@ -793,9 +831,9 @@ a otros usuarios reciben una respuesta HTTP 404.
 
 <div align="center">
 
-![Progress](https://img.shields.io/badge/Progreso_del_plan_inicial-78.6%25-8B5CF6?style=for-the-badge)
+![Progress](https://img.shields.io/badge/Progreso_del_plan_inicial-85.7%25-8B5CF6?style=for-the-badge)
 
-![Version](https://img.shields.io/badge/Versión-0.8.0-3B82F6?style=flat-square)
+![Version](https://img.shields.io/badge/Versión-0.9.0-3B82F6?style=flat-square)
 ![Status](https://img.shields.io/badge/Estado-En_desarrollo-F59E0B?style=flat-square)
 
 </div>
@@ -803,10 +841,10 @@ a otros usuarios reciben una respuesta HTTP 404.
 | Información | Detalle |
 |---|---|
 | Fecha de inicio | 1 de diciembre de 2026 |
-| Versión actual | 0.8.0 |
+| Versión actual | 0.9.0 |
 | Plan inicial | 14 días de desarrollo |
-| Días completados | 11 de 14 |
-| Fase actual | Módulos académicos del frontend |
+| Días completados | 12 de 14 |
+| Fase actual | Módulos de materias, tareas y horarios completados |
 | Estado | En desarrollo |
 | Tipo de proyecto | Personal y educativo |
 
