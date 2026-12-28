@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Horarios | StudyHub</title>
+
+    <!-- ESTILOS -->
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/schedules.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- SCRIPTS -->
+    <script src="../js/theme.js"></script>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+    <script src="../js/config.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/app.js" defer></script>
+    <script src="../js/sidebar.js" defer></script>
+    <script src="../js/schedules.js" defer></script>
+</head>
+
+<body class="dashboard-page schedules-page">
+
+    <!-- VERIFICACION DE SESION -->
+
+    <p id="session-message" role="status">
+        Verificando sesión...
+    </p>
+
+    <div class="app-layout" id="app-layout" hidden>
+
+        <div class="sidebar-overlay"
+             id="sidebar-overlay"
+             aria-hidden="true">
+        </div>
+
+        <!-- MENU LATERAL -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="brand">
+                    <i data-lucide="graduation-cap"></i>
+                    <span>StudyHub</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Menú principal">
+
+                <span class="nav-label">Principal</span>
+
+                <a href="dashboard.html"
+                   class="nav-link"
+                   title="Dashboard">
+
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="subjects.html"
+                   class="nav-link"
+                   title="Materias">
+
+                    <i data-lucide="book-open"></i>
+                    <span>Materias</span>
+                </a>
+
+                <a href="tasks.html"
+                   class="nav-link"
+                   title="Tareas">
+
+                    <i data-lucide="list-todo"></i>
+                    <span>Tareas</span>
+                </a>
+
+                <a href="schedules.html"
+                   class="nav-link active"
+                   aria-current="page"
+                   title="Horarios">
+
+                    <i data-lucide="calendar-days"></i>
+                    <span>Horarios</span>
+                </a>
+
+                <button type="button"
+                        class="nav-link"
+                        title="Calificaciones"
+                        disabled>
+
+                    <i data-lucide="chart-no-axes-column"></i>
+                    <span>Calificaciones</span>
+                </button>
+
+                <button type="button"
+                        class="nav-link"
+                        title="Calendario"
+                        disabled>
+
+                    <i data-lucide="calendar"></i>
+                    <span>Calendario</span>
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <button type="button"
+                        class="nav-link"
+                        title="Configuración"
+                        disabled>
+
+                    <i data-lucide="settings"></i>
+                    <span>Configuración</span>
+                </button>
+
+                <button type="button"
+                        class="nav-link logout-button"
+                        id="logout-button"
+                        title="Cerrar sesión">
+
+                    <i data-lucide="log-out"></i>
+                    <span>Cerrar sesión</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <div class="main-layout">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="icon-button"
+                            id="sidebar-toggle"
+                            aria-label="Plegar menú"
+                            aria-controls="sidebar"
+                            aria-expanded="true">
+
+                        <i data-lucide="panel-left-close"></i>
+                    </button>
+
+                    <span>Horarios</span>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <button type="button"
+                            class="theme-button"
+                            id="theme-toggle"
+                            aria-label="Cambiar tema">
+
+                        <i data-lucide="sun"></i>
+                    </button>
+
+                    <div class="user-profile">
+
+                        <div class="user-avatar"
+                             id="user-avatar">
+                            U
+                        </div>
+
+                        <span id="user-name">Usuario</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- MODULO DE HORARIOS -->
+
+            <main class="schedules-content">
+
+                <section class="schedules-header">
+
+                    <div>
+                        <h1>Mis horarios</h1>
+                        <p>Organiza tu semana académica.</p>
+                    </div>
+
+                    <button type="button"
+                            class="schedule-primary-button"
+                            id="new-schedule-button">
+
+                        <i data-lucide="plus"></i>
+                        Nuevo horario
+
+                    </button>
+
+                </section>
+
+                <!-- ESTADISTICAS -->
+
+                <section class="schedules-stats"
+                         aria-label="Estadísticas de horarios">
+
+                    <article class="schedule-stat-card">
+
+                        <div class="schedule-stat-icon stat-purple">
+                            <i data-lucide="calendar-days"></i>
+                        </div>
+
+                        <div>
+                            <p>Clases semanales</p>
+                            <h2 id="total-schedules">0</h2>
+                        </div>
+
+                    </article>
+
+                    <article class="schedule-stat-card">
+
+                        <div class="schedule-stat-icon stat-blue">
+                            <i data-lucide="clock"></i>
+                        </div>
+
+                        <div>
+                            <p>Horas semanales</p>
+                            <h2 id="weekly-hours">0 h</h2>
+                        </div>
+
+                    </article>
+
+                    <article class="schedule-stat-card">
+
+                        <div class="schedule-stat-icon stat-green">
+                            <i data-lucide="book-open"></i>
+                        </div>
+
+                        <div>
+                            <p>Materias programadas</p>
+                            <h2 id="scheduled-subjects">0</h2>
+                        </div>
+
+                    </article>
+
+                    <article class="schedule-stat-card">
+
+                        <div class="schedule-stat-icon stat-orange">
+                            <i data-lucide="calendar-check"></i>
+                        </div>
+
+                        <div>
+                            <p>Clases de hoy</p>
+                            <h2 id="today-schedules">0</h2>
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- FILTROS -->
+
+                <section class="schedules-filters"
+                         aria-label="Filtros de horarios">
+
+                    <select id="subject-filter"
+                            aria-label="Filtrar por materia">
+
+                        <option value="all">
+                            Todas las materias
+                        </option>
+
+                    </select>
+
+                    <select id="day-filter"
+                            aria-label="Filtrar por día">
+
+                        <option value="all">Todos los días</option>
+                        <option value="1">Lunes</option>
+                        <option value="2">Martes</option>
+                        <option value="3">Miércoles</option>
+                        <option value="4">Jueves</option>
+                        <option value="5">Viernes</option>
+                        <option value="6">Sábado</option>
+                        <option value="7">Domingo</option>
+
+                    </select>
+
+                    <button type="button"
+                            class="schedule-secondary-button"
+                            id="clear-filters-button">
+
+                        <i data-lucide="filter-x"></i>
+                        Limpiar
+
+                    </button>
+
+                </section>
+
+                <!-- MENSAJES -->
+
+                <p class="schedules-message"
+                   id="schedules-message"
+                   role="status">
+                </p>
+
+                <!-- HORARIO SEMANAL -->
+
+                <section class="weekly-schedule-card">
+
+                    <div class="weekly-schedule-header">
+
+                        <div>
+                            <h2>Horario semanal</h2>
+                            <p>Visualiza tus clases de lunes a domingo.</p>
+                        </div>
+
+                        <i data-lucide="calendar-days"></i>
+
+                    </div>
+
+                    <div class="weekly-schedule-scroll">
+
+                        <div id="weekly-schedule"
+                             class="weekly-schedule">
+                        </div>
+
+                    </div>
+
+                    <div id="schedule-legend"
+                         class="schedule-legend">
+                    </div>
+
+                </section>
+
+                <!-- LISTADO DE HORARIOS -->
+
+                <section class="schedules-list-section">
+
+                    <div class="schedules-list-header">
+                        <h2>Horarios registrados</h2>
+                    </div>
+
+                    <div class="schedules-list"
+                         id="schedules-list">
+                    </div>
+
+                    <div class="schedules-empty"
+                         id="schedules-empty"
+                         hidden>
+
+                        <i data-lucide="calendar-x"></i>
+
+                        <h2>No se encontraron horarios</h2>
+
+                        <p>
+                            Registra un horario o modifica los filtros.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL DE REGISTRO Y EDICION -->
+
+    <dialog class="schedule-modal" id="schedule-modal">
+
+        <div class="schedule-modal-header">
+
+            <h2 id="modal-title">Nuevo horario</h2>
+
+            <button type="button"
+                    class="icon-button"
+                    id="close-modal-button"
+                    aria-label="Cerrar formulario">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <form id="schedule-form">
+
+            <input type="hidden" id="schedule-id">
+
+            <div class="schedule-form-group">
+
+                <label for="schedule-subject">Materia</label>
+
+                <select id="schedule-subject"
+                        name="subject_id"
+                        required>
+
+                    <option value="">
+                        Selecciona una materia
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="schedule-form-group">
+
+                <label for="schedule-day">Día de la semana</label>
+
+                <select id="schedule-day"
+                        name="day_of_week"
+                        required>
+
+                    <option value="">Selecciona un día</option>
+                    <option value="1">Lunes</option>
+                    <option value="2">Martes</option>
+                    <option value="3">Miércoles</option>
+                    <option value="4">Jueves</option>
+                    <option value="5">Viernes</option>
+                    <option value="6">Sábado</option>
+                    <option value="7">Domingo</option>
+
+                </select>
+
+            </div>
+
+            <div class="schedule-form-row">
+
+                <div class="schedule-form-group">
+
+                    <label for="schedule-start">
+                        Hora de inicio
+                    </label>
+
+                    <input type="time"
+                           id="schedule-start"
+                           name="start_time"
+                           required>
+
+                </div>
+
+                <div class="schedule-form-group">
+
+                    <label for="schedule-end">
+                        Hora de finalización
+                    </label>
+
+                    <input type="time"
+                           id="schedule-end"
+                           name="end_time"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="schedule-form-group">
+
+                <label for="schedule-classroom">
+                    Salón de clases
+                </label>
+
+                <input type="text"
+                       id="schedule-classroom"
+                       name="classroom"
+                       maxlength="50"
+                       placeholder="Ej. B202">
+
+            </div>
+
+            <p id="schedule-form-message"
+               class="schedules-message"
+               role="status">
+            </p>
+
+            <div class="schedule-modal-actions">
+
+                <button type="button"
+                        class="schedule-secondary-button"
+                        id="cancel-modal-button">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit"
+                        class="schedule-primary-button"
+                        id="save-schedule-button">
+
+                    <i data-lucide="save"></i>
+                    Guardar horario
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- MODAL DE ELIMINACION -->
+
+    <dialog class="schedule-modal schedule-delete-modal"
+            id="delete-modal">
+
+        <div class="schedule-delete-icon">
+            <i data-lucide="triangle-alert"></i>
+        </div>
+
+        <h2>Eliminar horario</h2>
+
+        <p id="delete-schedule-message"></p>
+
+        <p>Esta acción no se puede deshacer.</p>
+
+        <div class="schedule-modal-actions">
+
+            <button type="button"
+                    class="schedule-secondary-button"
+                    id="cancel-delete-button">
+
+                Cancelar
+
+            </button>
+
+            <button type="button"
+                    class="schedule-danger-button"
+                    id="confirm-delete-button">
+
+                <i data-lucide="trash-2"></i>
+                Eliminar
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>

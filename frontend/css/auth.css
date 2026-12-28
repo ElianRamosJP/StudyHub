@@ -402,3 +402,25 @@
     cursor: not-allowed;
 }
 
+/* AUTOCOMPLETADO */
+
+.input-wrapper {
+    --input-background: var(--bg-secondary);
+
+    background-color: var(--input-background);
+}
+
+.input-wrapper input:-webkit-autofill,
+.input-wrapper input:-webkit-autofill:hover,
+.input-wrapper input:-webkit-autofill:focus,
+.input-wrapper input:-webkit-autofill:active {
+
+    -webkit-box-shadow: 0 0 0 1000px var(--input-background) inset !important;
+
+    box-shadow: 0 0 0 1000px var(--input-background) inset !important;
+
+    -webkit-text-fill-color: var(--text-primary) !important;
+
+    caret-color: var(--text-primary);
+
+}

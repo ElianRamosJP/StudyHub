@@ -403,7 +403,7 @@
 
     padding: 10px 12px;
 
-    background: var(--bg-secondary);
+    background-color: var(--bg-secondary);
     color: var(--text-primary);
 
     border: 1px solid var(--border-color);
@@ -969,7 +969,7 @@
 
     padding: 12px 14px;
 
-    background: var(--bg-primary);
+    background-color: var(--bg-primary);
     color: var(--text-primary);
 
     border: 1px solid var(--border-color);
