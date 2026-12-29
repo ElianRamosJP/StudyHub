@@ -23,3 +23,27 @@ from app.schemas.task import (
 )
 
 from app.schemas.token import Token
+
+# ESQUEMAS DE PERIODOS ACADEMICOS #
+
+from app.schemas.academic_period import (
+    AcademicPeriodCreate,
+    AcademicPeriodUpdate,
+    AcademicPeriodResponse
+)
+
+# ESQUEMAS DE CALIFICACIONES #
+
+from app.schemas.grade import (
+    GradeCreate,
+    GradeUpdate,
+    GradeResponse
+)
+
+# ESQUEMAS DE EVENTOS #
+
+from app.schemas.event import (
+    EventCreate,
+    EventUpdate,
+    EventResponse
+)

@@ -8,11 +8,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 
+
+
 from fastapi.openapi.docs import (
     get_swagger_ui_oauth2_redirect_html
 )
 
-from app.routers import subjects, tasks, users, schedules
+
+
+from app.routers import subjects, tasks, users, schedules, academic_periods
 
 
 # CONFIGURACION DE ETIQUETAS #
@@ -47,7 +51,16 @@ tags_metadata = [
         "description": (
             "Organización del horario académico semanal."
         )
-    }
+    },
+
+    {
+        "name": "Periodos academicos",
+        "description": (
+            "Gestion de los cortes academicos "
+            "y porcentajes de evaluacion "
+            "de cada materia."
+        )
+    }    
 ]
 
 
@@ -160,6 +173,7 @@ app.include_router(users.router) # USUARIOS
 
 app.include_router(schedules.router) # HORARIOS
 
+app.include_router(academic_periods.router) # PERIODO ACADEMICO 
 
 # ENDPOINT PRINCIPAL #
 
