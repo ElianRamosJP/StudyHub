@@ -646,7 +646,6 @@ para visualizar nuevamente el listado completo de tareas.
 | 409 | Conflict | Conflicto de datos |
 | 422 | Unprocessable Entity | Error de validación |
 
-
 ### Horarios
 
 | Método | Endpoint | Descripción | Acceso |
