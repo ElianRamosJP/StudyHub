@@ -841,8 +841,6 @@ a otros usuarios reciben una respuesta HTTP 404.
 |---|---|
 | Fecha de inicio | 1 de diciembre de 2026 |
 | Versión actual | 0.9.0 |
-| Plan inicial | 14 días de desarrollo |
-| Días completados | 12 de 14 |
 | Fase actual | Módulos de materias, tareas y horarios completados |
 | Estado | En desarrollo |
 | Tipo de proyecto | Personal y educativo |
