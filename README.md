@@ -283,7 +283,7 @@ estadísticas de horas semanales y clases de hoy.
 
 ### Herramientas de desarrollo
 
-| Tecnología | Función |
+| Tecnología | Funcion |
 |:---|:---|
 | ![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat-square) | Editor de código. |
 | ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) | Control de versiones. |
