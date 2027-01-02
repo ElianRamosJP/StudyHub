@@ -110,30 +110,29 @@
                    class="nav-link"
                    title="Horarios">
 
-                   <i data-lucide="calendar-days"></i>
+                    <i data-lucide="calendar-days"></i>
                     <span>Horarios</span>
 
                 </a>
 
-                <button type="button"
-                        class="nav-link"
-                        title="Calificaciones"
-                        disabled>
+                <a href="grades.html"
+                   class="nav-link"
+                   title="Calificaciones">
 
                     <i data-lucide="chart-no-axes-column"></i>
                     <span>Calificaciones</span>
 
-                </button>
+                </a>
 
-                <button type="button"
-                        class="nav-link"
-                        title="Calendario"
-                        disabled>
+                <a href="calendar.html" 
+                  class="nav-link"
+                  title="Calendario">
 
-                    <i data-lucide="calendar"></i>
-                    <span>Calendario</span>
+                  <i data-lucide="calendar-days"></i>
 
-                </button>
+                  <span>Calendario</span>
+
+                </a>
 
             </nav>
 
@@ -240,7 +239,6 @@
                             id="new-task-button">
 
                         <i data-lucide="plus"></i>
-
                         Nueva tarea
 
                     </button>
@@ -255,17 +253,12 @@
                     <article class="task-stat-card stat-total">
 
                         <div class="task-stat-icon">
-
                             <i data-lucide="list-todo"></i>
-
                         </div>
 
                         <div>
-
                             <p>Total de tareas</p>
-
                             <h2 id="total-tasks">0</h2>
-
                         </div>
 
                     </article>
@@ -273,17 +266,12 @@
                     <article class="task-stat-card stat-pending">
 
                         <div class="task-stat-icon">
-
                             <i data-lucide="hourglass"></i>
-
                         </div>
 
                         <div>
-
                             <p>Pendientes</p>
-
                             <h2 id="pending-tasks">0</h2>
-
                         </div>
 
                     </article>
@@ -291,17 +279,12 @@
                     <article class="task-stat-card stat-completed">
 
                         <div class="task-stat-icon">
-
                             <i data-lucide="circle-check"></i>
-
                         </div>
 
                         <div>
-
                             <p>Completadas</p>
-
                             <h2 id="completed-tasks">0</h2>
-
                         </div>
 
                     </article>
@@ -309,17 +292,12 @@
                     <article class="task-stat-card stat-progress">
 
                         <div class="task-stat-icon">
-
                             <i data-lucide="chart-no-axes-column"></i>
-
                         </div>
 
                         <div>
-
                             <p>Progreso</p>
-
                             <h2 id="task-progress">0%</h2>
-
                         </div>
 
                     </article>
@@ -351,7 +329,6 @@
                               max="100"
                               value="0"
                               aria-label="Progreso de actividades">
-
                     </progress>
 
                 </section>
@@ -388,9 +365,7 @@
                         </option>
 
                         <option value="low">Baja</option>
-
                         <option value="medium">Media</option>
-
                         <option value="high">Alta</option>
 
                     </select>
@@ -422,7 +397,6 @@
                             title="Limpiar filtros">
 
                         <i data-lucide="filter-x"></i>
-
                         Limpiar
 
                     </button>
@@ -434,7 +408,6 @@
                 <p class="tasks-message"
                    id="tasks-message"
                    role="status">
-
                 </p>
 
                 <!-- LISTADO DE TAREAS -->
@@ -442,7 +415,6 @@
                 <section class="tasks-list"
                          id="tasks-list"
                          aria-label="Listado de tareas">
-
                 </section>
 
                 <!-- ESTADO VACIO -->
@@ -590,7 +562,6 @@
             <p id="task-form-message"
                class="tasks-message"
                role="status">
-
             </p>
 
             <!-- ACCIONES -->
@@ -610,7 +581,6 @@
                         id="save-task-button">
 
                     <i data-lucide="save"></i>
-
                     Guardar tarea
 
                 </button>
@@ -653,7 +623,6 @@
                     id="confirm-delete-button">
 
                 <i data-lucide="trash-2"></i>
-
                 Eliminar
 
             </button>

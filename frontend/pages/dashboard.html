@@ -4,12 +4,17 @@
 
 <head>
 
-    <meta charset="UTF-8">
+    <!-- CONFIGURACION GENERAL -->
 
+    <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
+    <meta name="description"
+          content="Panel de control académico de StudyHub">
+
     <title>Dashboard | StudyHub</title>
+
 
     <!-- ESTILOS -->
 
@@ -17,8 +22,9 @@
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
     <link rel="stylesheet" href="../css/layout.css">
-    <link rel="stylesheet" href="../css/dashboard.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/dashboard.css?v=3">
+    <link rel="stylesheet" href="../css/responsive.css?v=3">
+
 
     <!-- JAVASCRIPT -->
 
@@ -30,10 +36,10 @@
     </script>
 
     <script src="../js/config.js" defer></script>
-    <script src="../js/api.js" defer></script>
+    <script src="../js/api.js?v=3" defer></script>
     <script src="../js/app.js" defer></script>
     <script src="../js/sidebar.js" defer></script>
-    <script src="../js/dashboard.js" defer></script>
+    <script src="../js/dashboard.js?v=2" defer></script>
 
 </head>
 
@@ -45,6 +51,7 @@
         Verificando sesión...
     </p>
 
+
     <!-- CONTENEDOR PRINCIPAL -->
 
     <div class="app-layout" id="app-layout" hidden>
@@ -52,9 +59,10 @@
         <!-- FONDO DEL MENU MOVIL -->
 
         <div class="sidebar-overlay"
-           id="sidebar-overlay"
-           aria-hidden="true">
+             id="sidebar-overlay"
+             aria-hidden="true">
         </div>
+
 
         <!-- MENU LATERAL -->
 
@@ -70,6 +78,7 @@
                 </a>
 
             </div>
+
 
             <!-- NAVEGACION -->
 
@@ -106,36 +115,35 @@
 
                 </a>
 
-               <a href="schedules.html"
-                    class="nav-link"
-                    title="Horarios">
+                <a href="schedules.html"
+                   class="nav-link"
+                   title="Horarios">
 
-                   <i data-lucide="calendar-days"></i>
-                   <span>Horarios</span>
+                    <i data-lucide="calendar-days"></i>
+                    <span>Horarios</span>
 
                 </a>
 
-                <button type="button"
-                        class="nav-link"
-                        title="Calificaciones"
-                        disabled>
+                <a href="grades.html"
+                   class="nav-link"
+                   title="Calificaciones">
 
                     <i data-lucide="chart-no-axes-column"></i>
                     <span>Calificaciones</span>
 
-                </button>
+                </a>
 
-                <button type="button"
-                        class="nav-link"
-                        title="Calendario"
-                        disabled>
+                <a href="calendar.html"
+                   class="nav-link"
+                   title="Calendario">
 
-                    <i data-lucide="calendar"></i>
+                    <i data-lucide="calendar-days"></i>
                     <span>Calendario</span>
 
-                </button>
+                </a>
 
             </nav>
+
 
             <!-- PIE DEL MENU -->
 
@@ -164,6 +172,7 @@
             </div>
 
         </aside>
+
 
         <!-- CONTENIDO PRINCIPAL -->
 
@@ -205,7 +214,9 @@
 
                         <div class="user-avatar"
                              id="user-avatar">
+
                             U
+
                         </div>
 
                         <span id="user-name">Usuario</span>
@@ -216,9 +227,10 @@
 
             </header>
 
+
             <!-- DASHBOARD -->
 
-            <main class="dashboard-content">
+            <main class="dashboard-content dashboard-home">
 
                 <!-- BIENVENIDA -->
 
@@ -227,12 +239,16 @@
                     <div>
 
                         <h1 id="welcome-title">
+
                             ¡Bienvenido de nuevo!
+
                         </h1>
 
                         <p>
+
                             Organiza tu día y alcanza tus
                             objetivos académicos.
+
                         </p>
 
                     </div>
@@ -241,73 +257,333 @@
 
                 </section>
 
-                <!-- ESTADISTICAS -->
 
-                <section class="stats-grid">
+                <!-- ESTADISTICAS GENERALES -->
+
+                <section class="stats-grid"
+                         aria-label="Estadísticas académicas">
+
+                    <!-- TOTAL DE MATERIAS -->
 
                     <article class="stat-card">
 
                         <i data-lucide="book-open"></i>
+
                         <p>Materias</p>
+
                         <h2 id="total-subjects">—</h2>
 
                     </article>
 
+
+                    <!-- TAREAS PENDIENTES -->
+
                     <article class="stat-card">
 
                         <i data-lucide="list-todo"></i>
+
                         <p>Tareas pendientes</p>
+
                         <h2 id="pending-tasks">—</h2>
 
                     </article>
 
+
+                    <!-- TAREAS REALIZADAS -->
+
                     <article class="stat-card">
 
                         <i data-lucide="circle-check"></i>
+
                         <p>Tareas realizadas</p>
+
                         <h2 id="completed-tasks">—</h2>
 
                     </article>
 
+
+                    <!-- CLASES DE HOY -->
+
                     <article class="stat-card">
 
                         <i data-lucide="calendar-days"></i>
+
                         <p>Clases de hoy</p>
+
                         <h2 id="today-classes">—</h2>
 
                     </article>
 
+
+                    <!-- PROMEDIO ACADEMICO -->
+
+                    <article class="stat-card">
+
+                        <i data-lucide="graduation-cap"></i>
+
+                        <p>Promedio académico</p>
+
+                        <h2 id="academic-average">—</h2>
+
+                    </article>
+
+
+                    <!-- EVENTOS DE HOY -->
+
+                    <article class="stat-card">
+
+                        <i data-lucide="calendar-clock"></i>
+
+                        <p>Eventos de hoy</p>
+
+                        <h2 id="today-events">—</h2>
+
+                    </article>
+
                 </section>
+
 
                 <!-- INFORMACION ACADEMICA -->
 
-                <section class="dashboard-grid">
+                <section class="dashboard-grid"
+                         aria-label="Resumen académico">
+
+
+                    <!-- PROXIMAS TAREAS -->
 
                     <article class="dashboard-card">
 
-                        <h2>Próximas tareas</h2>
+                        <div class="dashboard-card-header">
 
-                        <div id="upcoming-tasks">
+                            <div class="dashboard-card-heading">
 
-                            <p>Pendiente de conexión.</p>
+                                <div class="dashboard-card-icon tasks">
+
+                                    <i data-lucide="list-todo"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h2>Próximas tareas</h2>
+
+                                    <p>Organiza tus próximas entregas.</p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- LISTADO DE TAREAS -->
+
+                        <div id="upcoming-tasks"
+                             class="dashboard-card-content"
+                             aria-live="polite">
+
+                            <p>Cargando próximas tareas...</p>
+
+                        </div>
+
+
+                        <!-- ACCESO AL MODULO -->
+
+                        <div class="dashboard-card-footer">
+
+                            <a href="tasks.html"
+                               class="dashboard-card-link">
+
+                                <span>Ver todas las tareas</span>
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </a>
 
                         </div>
 
                     </article>
 
+
+                    <!-- PROGRESO DE TAREAS -->
+
                     <article class="dashboard-card">
 
-                        <h2>Progreso académico</h2>
+                        <div class="dashboard-card-header">
 
-                        <div id="academic-progress">
+                            <div class="dashboard-card-heading">
 
-                            <p>Pendiente de conexión.</p>
+                                <div class="dashboard-card-icon progress">
+
+                                    <i data-lucide="chart-pie"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h2>Progreso de tareas</h2>
+
+                                    <p>Consulta el cumplimiento de tus tareas.</p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- GRAFICO DE PROGRESO -->
+
+                        <div id="academic-progress"
+                             class="dashboard-card-content"
+                             aria-live="polite">
+
+                            <p>Cargando progreso...</p>
+
+                        </div>
+
+
+                        <!-- ACCESO AL MODULO -->
+
+                        <div class="dashboard-card-footer">
+
+                            <a href="tasks.html"
+                               class="dashboard-card-link">
+
+                                <span>Gestionar tareas</span>
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- RENDIMIENTO ACADEMICO -->
+
+                    <article class="dashboard-card">
+
+                        <div class="dashboard-card-header">
+
+                            <div class="dashboard-card-heading">
+
+                                <div class="dashboard-card-icon grades">
+
+                                    <i data-lucide="chart-no-axes-column"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h2>Rendimiento académico</h2>
+
+                                    <p>Consulta el promedio de tus materias.</p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- RENDIMIENTO POR MATERIA -->
+
+                        <div id="academic-performance"
+                             class="dashboard-card-content"
+                             aria-live="polite">
+
+                            <p>Cargando rendimiento académico...</p>
+
+                        </div>
+
+
+                        <!-- ACCESO AL MODULO -->
+
+                        <div class="dashboard-card-footer">
+
+                            <a href="grades.html"
+                               class="dashboard-card-link">
+
+                                <span>Ver calificaciones</span>
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROXIMAS ACTIVIDADES -->
+
+                    <article class="dashboard-card">
+
+                        <div class="dashboard-card-header">
+
+                            <div class="dashboard-card-heading">
+
+                                <div class="dashboard-card-icon calendar">
+
+                                    <i data-lucide="calendar-clock"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <h2>Próximas actividades</h2>
+
+                                    <p>Planifica tus próximos siete días.</p>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- LISTADO DE ACTIVIDADES -->
+
+                        <div id="upcoming-activities"
+                             class="dashboard-card-content"
+                             aria-live="polite">
+
+                            <p>Cargando próximas actividades...</p>
+
+                        </div>
+
+
+                        <!-- ACCESO AL MODULO -->
+
+                        <div class="dashboard-card-footer">
+
+                            <a href="calendar.html"
+                               class="dashboard-card-link">
+
+                                <span>Ver calendario</span>
+
+                                <i data-lucide="arrow-right"></i>
+
+                            </a>
 
                         </div>
 
                     </article>
 
                 </section>
+
+
+                <!-- MENSAJES DEL DASHBOARD -->
+
+                <div id="dashboard-message"
+                     class="dashboard-message"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+
+                </div>
 
             </main>
 

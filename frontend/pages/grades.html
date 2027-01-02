@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Calificaciones | StudyHub</title>
+
+    <!-- TEMA -->
+
+    <script src="../js/theme.js"></script>
+
+    <!-- ESTILOS -->
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/layout.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/grades.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <!-- ICONOS -->
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"
+            defer></script>
+
+    <!-- SCRIPTS -->
+
+    <script src="../js/config.js" defer></script>
+    <script src="../js/api.js?v=2" defer></script>
+    <script src="../js/app.js" defer></script>
+    <script src="../js/sidebar.js" defer></script>
+    <script src="../js/grades.js?v=2" defer></script>
+
+</head>
+
+<body class="dashboard-page">
+
+    <!-- VERIFICACION DE SESION -->
+
+    <p id="session-message" role="status">
+        Verificando sesión...
+    </p>
+
+    <!-- ESTRUCTURA PRINCIPAL -->
+
+    <div class="app-layout" id="app-layout" hidden>
+
+        <!-- OVERLAY -->
+
+        <div class="sidebar-overlay"
+             id="sidebar-overlay"
+             aria-hidden="true"></div>
+
+        <!-- MENU LATERAL -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-header">
+
+                <a href="dashboard.html" class="brand">
+
+                    <i data-lucide="graduation-cap"></i>
+
+                    <span>StudyHub</span>
+
+                </a>
+
+            </div>
+
+            <nav class="sidebar-nav"
+                 aria-label="Menú principal">
+
+                <span class="nav-label">Principal</span>
+
+                <a href="dashboard.html"
+                   class="nav-link"
+                   title="Dashboard">
+
+                    <i data-lucide="layout-dashboard"></i>
+
+                    <span>Dashboard</span>
+
+                </a>
+
+                <a href="subjects.html"
+                   class="nav-link"
+                   title="Materias">
+
+                    <i data-lucide="book-open"></i>
+
+                    <span>Materias</span>
+
+                </a>
+
+                <a href="tasks.html"
+                   class="nav-link"
+                   title="Tareas">
+
+                    <i data-lucide="list-todo"></i>
+
+                    <span>Tareas</span>
+
+                </a>
+
+                <a href="schedules.html"
+                   class="nav-link"
+                   title="Horarios">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span>Horarios</span>
+
+                </a>
+
+                <a href="grades.html"
+                   class="nav-link active"
+                   title="Calificaciones"
+                   aria-current="page">
+
+                    <i data-lucide="chart-no-axes-column"></i>
+
+                    <span>Calificaciones</span>
+
+                </a>
+
+                <a href="calendar.html" 
+                  class="nav-link"
+                  title="Calendario">
+
+                  <i data-lucide="calendar-days"></i>
+
+                  <span>Calendario</span>
+
+                </a>
+
+
+               
+
+            </nav>
+
+            <!-- FOOTER LATERAL -->
+
+            <div class="sidebar-footer">
+
+                <button type="button"
+                        class="nav-link"
+                        title="Configuración"
+                        disabled>
+
+                    <i data-lucide="settings"></i>
+
+                    <span>Configuración</span>
+
+                </button>
+
+                <button type="button"
+                        class="nav-link logout-button"
+                        id="logout-button"
+                        title="Cerrar sesión">
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+
+        <div class="main-layout">
+
+            <!-- ENCABEZADO -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="icon-button"
+                            id="sidebar-toggle"
+                            aria-label="Plegar menú"
+                            aria-controls="sidebar"
+                            aria-expanded="true">
+
+                        <i data-lucide="panel-left-close"></i>
+
+                    </button>
+
+                    <span>Calificaciones</span>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <button type="button"
+                            class="theme-button"
+                            id="theme-toggle"
+                            aria-label="Cambiar tema">
+
+                        <i data-lucide="sun"></i>
+
+                    </button>
+
+                    <div class="user-profile">
+
+                        <div class="user-avatar"
+                             id="user-avatar">
+
+                            U
+
+                        </div>
+
+                        <span id="user-name">Usuario</span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+            <!-- MODULO DE CALIFICACIONES -->
+
+            <main class="dashboard-content grades-content">
+
+                <!-- PRESENTACION -->
+
+                <section class="grades-heading">
+
+                    <div>
+
+                        <span class="grades-eyebrow">
+                            RENDIMIENTO ACADÉMICO
+                        </span>
+
+                        <h1>Calificaciones</h1>
+
+                        <p>
+                            Gestiona tus evaluaciones, organiza tus
+                            periodos académicos y consulta tu rendimiento.
+                        </p>
+
+                    </div>
+
+                    <div class="grading-scale">
+
+                        <i data-lucide="graduation-cap"></i>
+
+                        <span>Escala de 0.0 a 5.0</span>
+
+                    </div>
+
+                </section>
+
+                <!-- SELECTOR DE MATERIAS -->
+
+                <section class="grade-subject-selector">
+
+                    <div class="subject-selector-info">
+
+                        <div class="grade-section-icon">
+
+                            <i data-lucide="book-open"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h2>Materia</h2>
+
+                            <p>
+                                Selecciona la materia que deseas consultar.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="grade-field">
+
+                        <label for="subject-filter">
+                            Seleccionar materia
+                        </label>
+
+                        <select id="subject-filter">
+
+                            <option value="">
+                                Selecciona una materia
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </section>
+
+                <!-- ESTADISTICAS -->
+
+                <section class="grade-stats-grid"
+                         aria-label="Estadísticas académicas">
+
+                    <!-- PROMEDIO ACTUAL -->
+
+                    <article class="grade-stat-card">
+
+                        <div class="grade-stat-header">
+
+                            <span>Promedio actual</span>
+
+                            <div class="grade-stat-icon purple">
+
+                                <i data-lucide="chart-no-axes-column"></i>
+
+                            </div>
+
+                        </div>
+
+                        <strong id="current-average">—</strong>
+
+                        <small>Promedio ponderado</small>
+
+                    </article>
+
+                    <!-- TOTAL EVALUACIONES -->
+
+                    <article class="grade-stat-card">
+
+                        <div class="grade-stat-header">
+
+                            <span>Evaluaciones</span>
+
+                            <div class="grade-stat-icon blue">
+
+                                <i data-lucide="clipboard-list"></i>
+
+                            </div>
+
+                        </div>
+
+                        <strong id="total-evaluations">0</strong>
+
+                        <small>Evaluaciones registradas</small>
+
+                    </article>
+
+                    <!-- EVALUACIONES CALIFICADAS -->
+
+                    <article class="grade-stat-card">
+
+                        <div class="grade-stat-header">
+
+                            <span>Calificadas</span>
+
+                            <div class="grade-stat-icon green">
+
+                                <i data-lucide="circle-check"></i>
+
+                            </div>
+
+                        </div>
+
+                        <strong id="graded-evaluations">0</strong>
+
+                        <small>Evaluaciones con nota</small>
+
+                    </article>
+
+                    <!-- EVALUACIONES PENDIENTES -->
+
+                    <article class="grade-stat-card">
+
+                        <div class="grade-stat-header">
+
+                            <span>Pendientes</span>
+
+                            <div class="grade-stat-icon orange">
+
+                                <i data-lucide="clock"></i>
+
+                            </div>
+
+                        </div>
+
+                        <strong id="pending-evaluations">0</strong>
+
+                        <small>Evaluaciones sin calificar</small>
+
+                    </article>
+
+                </section>
+
+                <!-- RESUMEN ACADEMICO -->
+
+                <section class="academic-summary">
+
+                    <div class="academic-summary-header">
+
+                        <div>
+
+                            <h2>Rendimiento académico</h2>
+
+                            <p id="performance-subject-name">
+                                Selecciona una materia
+                            </p>
+
+                        </div>
+
+                        <i data-lucide="chart-line"></i>
+
+                    </div>
+
+                    <div class="academic-summary-grid">
+
+                        <article class="summary-item">
+
+                            <span>Nota acumulada</span>
+
+                            <strong id="accumulated-score">
+                                —
+                            </strong>
+
+                        </article>
+
+                        <article class="summary-item">
+
+                            <span>Peso asignado</span>
+
+                            <strong id="assigned-weight">
+                                0%
+                            </strong>
+
+                        </article>
+
+                        <article class="summary-item">
+
+                            <span>Peso evaluado</span>
+
+                            <strong id="evaluated-weight">
+                                0%
+                            </strong>
+
+                        </article>
+
+                        <article class="summary-item">
+
+                            <span>Estado académico</span>
+
+                            <strong id="academic-status">
+                                Sin datos
+                            </strong>
+
+                        </article>
+
+                    </div>
+
+                    <!-- PROGRESO ACADEMICO -->
+
+                    <div class="academic-progress">
+
+                        <div class="progress-heading">
+
+                            <span>Progreso de evaluación</span>
+
+                            <strong id="academic-progress-value">
+                                0%
+                            </strong>
+
+                        </div>
+
+                        <div class="grade-progress-track"
+                             id="academic-progress-track"
+                             role="progressbar"
+                             aria-label="Progreso de evaluación"
+                             aria-valuemin="0"
+                             aria-valuemax="100"
+                             aria-valuenow="0">
+
+                            <div class="grade-progress-fill"
+                                 id="academic-progress-fill">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- PERIODOS ACADEMICOS -->
+
+                <section class="periods-section">
+
+                    <div class="grades-section-heading">
+
+                        <div>
+
+                            <h2>Periodos académicos</h2>
+
+                            <p>
+                                Organiza los cortes y sus porcentajes.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="primary-button"
+                                id="new-period-button"
+                                disabled>
+
+                            <i data-lucide="plus"></i>
+
+                            Nuevo periodo
+
+                        </button>
+
+                    </div>
+
+                    <!-- INFORMACION DE PORCENTAJES -->
+
+                    <div class="period-weight-info">
+
+                        <span>
+
+                            Porcentaje asignado:
+
+                            <strong id="period-assigned-weight">
+                                0%
+                            </strong>
+
+                        </span>
+
+                        <span>
+
+                            Porcentaje disponible:
+
+                            <strong id="period-available-weight">
+                                100%
+                            </strong>
+
+                        </span>
+
+                    </div>
+
+                    <!-- LISTADO DINAMICO DE PERIODOS -->
+
+                    <div class="periods-grid"
+                         id="periods-list">
+
+                    </div>
+
+                    <!-- ESTADO VACIO DE PERIODOS -->
+
+                    <div class="grades-empty-state"
+                         id="periods-empty-state">
+
+                        <i data-lucide="calendar-range"></i>
+
+                        <h3>No hay periodos académicos</h3>
+
+                        <p id="periods-empty-message">
+                            Selecciona una materia para comenzar.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- EVALUACIONES -->
+
+                <section class="evaluations-section">
+
+                    <div class="grades-section-heading">
+
+                        <div>
+
+                            <h2>Evaluaciones</h2>
+
+                            <p id="selected-period-name">
+                                Selecciona un periodo académico.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="primary-button"
+                                id="new-grade-button"
+                                disabled>
+
+                            <i data-lucide="plus"></i>
+
+                            Nueva evaluación
+
+                        </button>
+
+                    </div>
+
+                    <!-- RESUMEN DEL PERIODO -->
+
+                    <div class="period-detail-summary"
+                         id="period-detail-summary"
+                         hidden>
+
+                        <div>
+
+                            <span>Promedio del periodo</span>
+
+                            <strong id="period-current-average">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Peso asignado</span>
+
+                            <strong id="grade-assigned-weight">
+                                0%
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Peso disponible</span>
+
+                            <strong id="grade-available-weight">
+                                100%
+                            </strong>
+
+                        </div>
+
+                        <div>
+
+                            <span>Peso evaluado</span>
+
+                            <strong id="period-evaluated-weight">
+                                0%
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <!-- FILTROS -->
+
+                    <div class="grade-filters"
+                         id="grade-filters"
+                         hidden>
+
+                        <div class="grade-search">
+
+                            <i data-lucide="search"></i>
+
+                            <input type="search"
+                                   id="grade-search"
+                                   aria-label="Buscar evaluación"
+                                   placeholder="Buscar evaluación...">
+
+                        </div>
+
+                        <div class="grade-field">
+
+                            <label for="grade-status-filter">
+                                Estado
+                            </label>
+
+                            <select id="grade-status-filter">
+
+                                <option value="all">
+                                    Todas
+                                </option>
+
+                                <option value="graded">
+                                    Calificadas
+                                </option>
+
+                                <option value="pending">
+                                    Pendientes
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <button type="button"
+                                class="secondary-button"
+                                id="clear-grade-filters">
+
+                            <i data-lucide="filter-x"></i>
+
+                            Limpiar
+
+                        </button>
+
+                    </div>
+
+                    <!-- TABLA DE EVALUACIONES -->
+
+                    <div class="grades-table-container"
+                         id="grades-table-container"
+                         hidden>
+
+                        <table class="grades-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Evaluación</th>
+
+                                    <th scope="col">Fecha</th>
+
+                                    <th scope="col">Porcentaje</th>
+
+                                    <th scope="col">Calificación</th>
+
+                                    <th scope="col">Estado</th>
+
+                                    <th scope="col">Acciones</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="grades-list">
+
+                                <!-- EVALUACIONES DINAMICAS -->
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- ESTADO VACIO DE EVALUACIONES -->
+
+                    <div class="grades-empty-state"
+                         id="grades-empty-state">
+
+                        <i data-lucide="clipboard-list"></i>
+
+                        <h3>No hay evaluaciones</h3>
+
+                        <p id="grades-empty-message">
+                            Selecciona un periodo para consultar
+                            sus evaluaciones.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- MENSAJES DEL MODULO -->
+
+                <p class="grades-message"
+                   id="grades-message"
+                   role="status"
+                   aria-live="polite"></p>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL DE PERIODOS ACADEMICOS -->
+
+    <dialog class="grade-modal" id="period-modal">
+
+        <div class="grade-modal-header">
+
+            <div>
+
+                <h2 id="period-modal-title">
+                    Nuevo periodo
+                </h2>
+
+                <p>
+                    Configura el periodo académico de tu materia.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="icon-button"
+                    id="close-period-modal"
+                    aria-label="Cerrar modal">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <!-- FORMULARIO DE PERIODOS -->
+
+        <form id="period-form">
+
+            <input type="hidden" id="period-id">
+
+            <!-- NOMBRE -->
+
+            <div class="grade-field">
+
+                <label for="period-name">
+                    Nombre del periodo *
+                </label>
+
+                <input type="text"
+                       id="period-name"
+                       maxlength="50"
+                       placeholder="Ej. Primer corte"
+                       required>
+
+            </div>
+
+            <!-- PORCENTAJE -->
+
+            <div class="grade-field">
+
+                <label for="period-weight">
+                    Porcentaje del periodo (%) *
+                </label>
+
+                <input type="number"
+                       id="period-weight"
+                       min="0.01"
+                       max="100"
+                       step="0.01"
+                       placeholder="Ej. 30"
+                       required>
+
+                <small>
+                    La suma de los periodos no puede superar el 100%.
+                </small>
+
+            </div>
+
+            <!-- FECHAS -->
+
+            <div class="grade-form-grid">
+
+                <div class="grade-field">
+
+                    <label for="period-start-date">
+                        Fecha de inicio
+                    </label>
+
+                    <input type="date"
+                           id="period-start-date">
+
+                </div>
+
+                <div class="grade-field">
+
+                    <label for="period-end-date">
+                        Fecha de finalización
+                    </label>
+
+                    <input type="date"
+                           id="period-end-date">
+
+                </div>
+
+            </div>
+
+            <!-- MENSAJES DEL FORMULARIO -->
+
+            <p class="grade-form-message"
+               id="period-form-message"
+               role="status"></p>
+
+            <!-- BOTONES -->
+
+            <div class="grade-modal-actions">
+
+                <button type="button"
+                        class="secondary-button"
+                        id="cancel-period-button">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit"
+                        class="primary-button"
+                        id="save-period-button">
+
+                    <i data-lucide="save"></i>
+
+                    Guardar periodo
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- MODAL DE CALIFICACIONES -->
+
+    <dialog class="grade-modal" id="grade-modal">
+
+        <div class="grade-modal-header">
+
+            <div>
+
+                <h2 id="grade-modal-title">
+                    Nueva evaluación
+                </h2>
+
+                <p>
+                    Registra una evaluación y su calificación.
+                </p>
+
+            </div>
+
+            <button type="button"
+                    class="icon-button"
+                    id="close-grade-modal"
+                    aria-label="Cerrar modal">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <!-- FORMULARIO DE CALIFICACIONES -->
+
+        <form id="grade-form">
+
+            <input type="hidden" id="grade-id">
+
+            <!-- TITULO -->
+
+            <div class="grade-field">
+
+                <label for="grade-title">
+                    Nombre de la evaluación *
+                </label>
+
+                <input type="text"
+                       id="grade-title"
+                       maxlength="100"
+                       placeholder="Ej. Parcial de programación"
+                       required>
+
+            </div>
+
+            <!-- NOTA Y PORCENTAJE -->
+
+            <div class="grade-form-grid">
+
+                <div class="grade-field">
+
+                    <label for="grade-score">
+                        Calificación
+                    </label>
+
+                    <input type="number"
+                           id="grade-score"
+                           min="0"
+                           max="5"
+                           step="0.01"
+                           placeholder="Ej. 4.50">
+
+                    <small>
+                        Déjala vacía si está pendiente.
+                    </small>
+
+                </div>
+
+                <div class="grade-field">
+
+                    <label for="grade-weight">
+                        Porcentaje (%) *
+                    </label>
+
+                    <input type="number"
+                           id="grade-weight"
+                           min="0.01"
+                           max="100"
+                           step="0.01"
+                           placeholder="Ej. 25"
+                           required>
+
+                </div>
+
+            </div>
+
+            <!-- FECHA DE EVALUACION -->
+
+            <div class="grade-field">
+
+                <label for="grade-date">
+                    Fecha de evaluación
+                </label>
+
+                <input type="date"
+                       id="grade-date">
+
+            </div>
+
+            <!-- DESCRIPCION -->
+
+            <div class="grade-field">
+
+                <label for="grade-description">
+                    Descripción
+                </label>
+
+                <textarea id="grade-description"
+                          rows="4"
+                          placeholder="Información adicional..."></textarea>
+
+            </div>
+
+            <!-- MENSAJES DEL FORMULARIO -->
+
+            <p class="grade-form-message"
+               id="grade-form-message"
+               role="status"></p>
+
+            <!-- BOTONES -->
+
+            <div class="grade-modal-actions">
+
+                <button type="button"
+                        class="secondary-button"
+                        id="cancel-grade-button">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit"
+                        class="primary-button"
+                        id="save-grade-button">
+
+                    <i data-lucide="save"></i>
+
+                    Guardar evaluación
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <!-- MODAL DE ELIMINACION -->
+
+    <dialog class="grade-modal delete-grade-modal"
+            id="delete-modal">
+
+        <div class="delete-modal-icon">
+
+            <i data-lucide="triangle-alert"></i>
+
+        </div>
+
+        <h2 id="delete-modal-title">
+            Confirmar eliminación
+        </h2>
+
+        <p id="delete-modal-message">
+            ¿Estás seguro de realizar esta acción?
+        </p>
+
+        <p class="grade-form-message"
+           id="delete-form-message"
+           role="status"></p>
+
+        <div class="grade-modal-actions">
+
+            <button type="button"
+                    class="secondary-button"
+                    id="cancel-delete-button">
+
+                Cancelar
+
+            </button>
+
+            <button type="button"
+                    class="danger-button"
+                    id="confirm-delete-button">
+
+                <i data-lucide="trash-2"></i>
+
+                Eliminar
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>

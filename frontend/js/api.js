@@ -7,6 +7,7 @@ function getToken() {
 
 }
 
+
 // GUARDAR TOKEN JWT //
 
 function saveToken(accessToken, tokenType = "bearer") {
@@ -23,6 +24,7 @@ function saveToken(accessToken, tokenType = "bearer") {
 
 }
 
+
 // ELIMINAR TOKEN JWT //
 
 function removeToken() {
@@ -33,6 +35,7 @@ function removeToken() {
 
 }
 
+
 // COMPROBAR EXISTENCIA DEL TOKEN //
 
 function hasToken() {
@@ -40,6 +43,7 @@ function hasToken() {
     return Boolean(getToken());
 
 }
+
 
 // CERRAR SESION //
 
@@ -51,6 +55,7 @@ function logout() {
 
 }
 
+
 // REALIZAR SOLICITUDES A LA API //
 
 async function apiRequest(endpoint, options = {}) {
@@ -58,6 +63,9 @@ async function apiRequest(endpoint, options = {}) {
     const token = getToken();
 
     const headers = new Headers(options.headers || {});
+
+    let body = options.body;
+
 
     // AGREGAR TOKEN DE AUTENTICACION //
 
@@ -70,15 +78,75 @@ async function apiRequest(endpoint, options = {}) {
 
     }
 
+
+    // PROCESAR CUERPO DE LA SOLICITUD //
+
+    if (body !== undefined && body !== null) {
+
+        // CONVERTIR OBJETOS JAVASCRIPT A JSON //
+
+        if (
+            typeof body === "object" &&
+            (
+                Object.getPrototypeOf(body) === Object.prototype ||
+                Object.getPrototypeOf(body) === null ||
+                Array.isArray(body)
+            )
+        ) {
+
+            body = JSON.stringify(body);
+
+            if (!headers.has("Content-Type")) {
+
+                headers.set(
+                    "Content-Type",
+                    "application/json"
+                );
+
+            }
+
+        }
+
+
+        // RECONOCER DATOS JSON YA SERIALIZADOS //
+
+        else if (typeof body === "string") {
+
+            try {
+
+                JSON.parse(body);
+
+                if (!headers.has("Content-Type")) {
+
+                    headers.set(
+                        "Content-Type",
+                        "application/json"
+                    );
+
+                }
+
+            } catch {
+
+                // CONSERVAR EL FORMATO ORIGINAL //
+
+            }
+
+        }
+
+    }
+
+
     // REALIZAR PETICION HTTP //
 
     const response = await fetch(
         `${CONFIG.API_URL}${endpoint}`,
         {
             ...options,
-            headers: headers
+            headers: headers,
+            body: body
         }
     );
+
 
     // CONTROLAR SESION INVALIDA //
 
@@ -92,6 +160,7 @@ async function apiRequest(endpoint, options = {}) {
 
     }
 
+
     // RESPUESTA SIN CONTENIDO //
 
     if (response.status === 204) {
@@ -100,25 +169,70 @@ async function apiRequest(endpoint, options = {}) {
 
     }
 
+
     // PROCESAR RESPUESTA //
 
-    const data = await response.json();
+    const contentType =
+        response.headers.get("Content-Type") || "";
+
+    const data = contentType.includes("application/json")
+        ? await response.json()
+        : await response.text();
+
 
     // CONTROLAR ERRORES //
 
     if (!response.ok) {
 
-        throw new Error(
-            typeof data.detail === "string"
-                ? data.detail
-                : "Error en la solicitud."
-        );
+        let mensaje = "Error en la solicitud.";
+
+
+        // ERRORES PERSONALIZADOS DE FASTAPI //
+
+        if (typeof data?.detail === "string") {
+
+            mensaje = data.detail;
+
+        }
+
+
+        // ERRORES DE VALIDACION DE PYDANTIC //
+
+        else if (Array.isArray(data?.detail)) {
+
+            mensaje = data.detail.map(error => {
+
+                const campo = Array.isArray(error.loc)
+                    ? error.loc
+                        .filter(elemento => elemento !== "body")
+                        .join(".")
+                    : "";
+
+                return campo
+                    ? `${campo}: ${error.msg}`
+                    : error.msg;
+
+            }).join(" | ");
+
+        }
+
+
+        // ERRORES EN FORMATO TEXTO //
+
+        else if (typeof data === "string" && data.trim()) {
+
+            mensaje = data;
+
+        }
+
+        throw new Error(mensaje);
 
     }
 
     return data;
 
 }
+
 
 // OBTENER PERFIL DEL USUARIO //
 
