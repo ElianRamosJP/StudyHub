@@ -54,11 +54,17 @@ function inicializarTema() {
 }
 
 
+// APLICAR TEMA //
+
 function aplicarTema(tema) {
 
     document.documentElement.dataset.theme = tema;
 
     const boton = document.getElementById("theme-toggle");
+
+    const logo = document.querySelector(".sidebar-brand img");
+
+    // ACTUALIZAR ICONO DEL TEMA //
 
     boton.textContent = tema === "dark" ? "☀" : "☾";
 
@@ -68,6 +74,20 @@ function aplicarTema(tema) {
             ? "Activar tema claro"
             : "Activar tema oscuro"
     );
+
+    // ACTUALIZAR LOGO SEGUN EL TEMA //
+
+    if (logo) {
+
+        logo.src = tema === "light"
+
+            ? "/static/swagger/logo-light.svg"
+
+            : "/static/swagger/logo.svg";
+
+    }
+
+    // GUARDAR PREFERENCIA DEL TEMA //
 
     try {
 
@@ -81,6 +101,8 @@ function aplicarTema(tema) {
 
 }
 
+
+// CAMBIAR TEMA //
 
 function cambiarTema() {
 
@@ -406,7 +428,43 @@ function obtenerModulos() {
 
     });
 
-    return Array.from(modulos);
+    // ORDEN DE LOS MODULOS //
+
+    const orden = [
+
+        "default",
+        "usuarios",
+        "materias",
+        "tareas",
+        "horarios",
+        "periodos academicos",
+        "calificaciones",
+        "eventos"
+
+    ];
+
+    // OBTENER POSICION DEL MODULO //
+
+    function obtenerPosicion(modulo) {
+
+        const posicion = orden.indexOf(
+            normalizarTexto(modulo)
+        );
+
+        return posicion === -1
+            ? orden.length
+            : posicion;
+
+    }
+
+    // ORDENAR MODULOS //
+
+    return Array.from(modulos).sort((a, b) => {
+
+        return obtenerPosicion(a)
+            - obtenerPosicion(b);
+
+    });
 
 }
 
@@ -430,33 +488,71 @@ function actualizarEstadisticas() {
 }
 
 
+// OBTENER NOMBRE VISIBLE DEL MODULO //
+
+function obtenerNombreModulo(modulo) {
+
+    const nombres = {
+
+        "default": "General",
+
+        "usuarios": "Usuarios",
+
+        "materias": "Materias",
+
+        "tareas": "Tareas",
+
+        "horarios": "Horarios",
+
+        "periodos academicos": "Periodos académicos",
+
+        "calificaciones": "Calificaciones",
+
+        "eventos": "Eventos"
+
+    };
+
+    return nombres[normalizarTexto(modulo)]
+        || modulo;
+
+}
+
+
 // GENERAR MENU DINAMICO //
 
 function generarMenuAPI() {
 
-    const navegacion = document.getElementById("api-navigation");
+    const navegacion = document.getElementById(
+        "api-navigation"
+    );
 
     navegacion.replaceChildren();
 
+    // ICONOS DE LOS MODULOS //
+
     const iconos = {
 
-        default: "⌂",
+        "default": "⌂",
 
-        usuarios: "◎",
+        "usuarios": "◎",
 
-        materias: "▤",
+        "materias": "▤",
 
-        tareas: "✓",
+        "tareas": "✓",
 
-        horarios: "▦",
+        "horarios": "▦",
 
-        calificaciones: "▥",
+        "periodos academicos": "▧",
 
-        calendario: "□",
+        "calificaciones": "▥",
 
-        eventos: "◇"
+        "calendario": "□",
+
+        "eventos": "◇"
 
     };
+
+    // GENERAR BOTONES //
 
     obtenerModulos().forEach(modulo => {
 
@@ -468,23 +564,26 @@ function generarMenuAPI() {
 
         boton.dataset.module = modulo;
 
+        // ICONO DEL MODULO //
+
         const icono = document.createElement("span");
 
         icono.className = "nav-icon";
 
         icono.textContent =
-
-            iconos[modulo.toLowerCase()] || "◇";
+            iconos[normalizarTexto(modulo)] || "◇";
 
         icono.setAttribute("aria-hidden", "true");
 
+        // NOMBRE DEL MODULO //
+
         const texto = document.createElement("span");
 
-        texto.textContent = modulo === "default"
+        texto.textContent = obtenerNombreModulo(
+            modulo
+        );
 
-            ? "General"
-
-            : modulo;
+        // CONSTRUIR BOTON //
 
         boton.append(icono, texto);
 
@@ -525,6 +624,8 @@ function mostrarSeccion(seccion, modulo = null) {
 
     api.hidden = !["endpoints", "module"].includes(seccion);
 
+    // TITULOS DE LAS SECCIONES //
+
     const titulos = {
 
         introduction: "Introducción",
@@ -537,15 +638,19 @@ function mostrarSeccion(seccion, modulo = null) {
 
     const titulo = seccion === "module"
 
-        ? (modulo === "default" ? "General" : modulo)
+        ? obtenerNombreModulo(modulo)
 
         : titulos[seccion];
+
+    // ACTUALIZAR ENCABEZADOS //
 
     document.getElementById("breadcrumb-title").textContent = titulo;
 
     document.getElementById("section-title").textContent = titulo;
 
     document.getElementById("endpoint-search").value = "";
+
+    // ACTUALIZAR ENLACE ACTIVO //
 
     document.querySelectorAll(".nav-link").forEach(enlace => {
 
@@ -681,6 +786,8 @@ function aplicarFiltros() {
 
     });
 
+    // MOSTRAR U OCULTAR ESQUEMAS //
+
     const modelos = document.querySelector("#swagger-ui section.models");
 
     if (modelos) {
@@ -688,6 +795,8 @@ function aplicarFiltros() {
         modelos.hidden = Boolean(moduloActual || busqueda);
 
     }
+
+    // MOSTRAR MENSAJE SIN RESULTADOS //
 
     document.getElementById("search-message").hidden =
 

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
 
@@ -26,14 +25,14 @@
           href="/static/swagger/swagger-ui.css">
 
     <link rel="stylesheet"
-          href="/static/swagger/custom.css">
+          href="/static/swagger/custom.css?v=2">
 
     <!-- SCRIPTS -->
 
     <script src="/static/swagger/swagger-ui-bundle.js"
             defer></script>
 
-    <script src="/static/swagger/custom.js"
+    <script src="/static/swagger/custom.js?v=2"
             defer></script>
 
 </head>
@@ -310,8 +309,17 @@
 
                         <p>
                             StudyHub permite gestionar usuarios,
-                            materias, tareas y horarios mediante
-                            una API desarrollada con FastAPI.
+                            materias, tareas, horarios, periodos académicos,
+                            calificaciones y eventos mediante una API
+                            desarrollada con FastAPI.
+                        </p>
+
+                        <p>
+                            Incluye autenticación mediante JWT,
+                            gestión de recursos de usuario,
+                            cálculo de promedio académico ponderado,
+                            seguimiento del rendimiento académico
+                            y organización del calendario.
                         </p>
 
                         <div class="technology-list">
@@ -440,7 +448,7 @@
 
                         <input type="search"
                                id="endpoint-search"
-                               placeholder="Ej. materias, GET, /horarios...">
+                               placeholder="Ej. calificaciones, GET, /eventos...">
 
                     </div>
 

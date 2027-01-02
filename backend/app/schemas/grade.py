@@ -1,4 +1,3 @@
-
 # IMPORTACIONES #
 
 from datetime import date
@@ -10,6 +9,7 @@ from pydantic import (
     Field,
     field_validator
 )
+
 
 # ESQUEMA BASE DE CALIFICACIONES #
 
@@ -48,6 +48,7 @@ class GradeBase(BaseModel):
     def validar_titulo(cls, value):
 
         if isinstance(value, str):
+
             return value.strip()
 
         return value
@@ -59,9 +60,11 @@ class GradeBase(BaseModel):
     def validar_descripcion(cls, value):
 
         if isinstance(value, str):
+
             return value.strip() or None
 
         return value
+
 
 # ESQUEMA PARA CREAR CALIFICACIONES #
 
@@ -69,11 +72,13 @@ class GradeCreate(GradeBase):
 
     pass
 
+
 # ESQUEMA PARA ACTUALIZAR CALIFICACIONES #
 
 class GradeUpdate(GradeBase):
 
     pass
+
 
 # ESQUEMA DE RESPUESTA #
 
@@ -84,3 +89,63 @@ class GradeResponse(GradeBase):
     model_config = ConfigDict(
         from_attributes=True
     )
+
+
+# ESQUEMA DE RENDIMIENTO POR PERIODO #
+
+class PeriodPerformance(BaseModel):
+
+    period_id: int
+
+    name: str
+
+    weight: Decimal
+
+    total_evaluations: int
+
+    graded_evaluations: int
+
+    pending_evaluations: int
+
+    assigned_weight: Decimal
+
+    evaluated_weight: Decimal
+
+    available_weight: Decimal
+
+    current_average: Decimal | None
+
+    accumulated_score: Decimal
+
+    final_contribution: Decimal
+
+    is_complete: bool
+
+
+# ESQUEMA DE RENDIMIENTO POR MATERIA #
+
+class SubjectPerformance(BaseModel):
+
+    subject_id: int
+
+    subject_name: str
+
+    total_periods: int
+
+    total_evaluations: int
+
+    graded_evaluations: int
+
+    pending_evaluations: int
+
+    assigned_weight: Decimal
+
+    evaluated_weight: Decimal
+
+    current_average: Decimal | None
+
+    accumulated_score: Decimal
+
+    is_complete: bool
+
+    periods: list[PeriodPerformance]

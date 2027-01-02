@@ -34,10 +34,14 @@ from app.schemas.academic_period import (
 
 # ESQUEMAS DE CALIFICACIONES #
 
+# ESQUEMAS DE CALIFICACIONES #
+
 from app.schemas.grade import (
     GradeCreate,
     GradeUpdate,
-    GradeResponse
+    GradeResponse,
+    PeriodPerformance,
+    SubjectPerformance
 )
 
 # ESQUEMAS DE EVENTOS #
